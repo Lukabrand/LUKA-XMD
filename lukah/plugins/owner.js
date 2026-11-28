@@ -361,9 +361,10 @@ addCmd({
     },
 });
 
-// ═══════════════════════════════════════════════════════════════
-// UPDATE FROM GITHUB
-// ═══════════════════════════════════════════════════════════════
+
+ // ═══════════════════════════════════════════════════════════════
+ // UPDATE FROM GITHUB
+ // ═══════════════════════════════════════════════════════════════
 
 addCmd({
     name: 'update',
@@ -372,171 +373,192 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('🔄');
-
         const sep = '✦ ───────────── ✦';
+        const root = process.cwd();
+        const ignored = /^(?:\.env(?:\..*)?|\.local(?:\/|$)|node_modules(?:\/|$)|sessions?(?:\/|$)|auth(?:\/|$)|logs?(?:\/|$)|.*\.(?:sqlite|db|log))$/i;
+
+        await ctx.react('🔄');
         await ctx.reply('🔍 *Checking for updates...*\n\n⏳ Contacting GitHub...');
 
-        let latestCommit;
+        const safePath = (file) => {
+            const dest = path.resolve(root, file);
+            if (dest !== root && !dest.startsWith(root + path.sep)) throw new Error(`Unsafe path: ${file}`);
+            return dest;
+        };
+
+        const getTree = async (sha) => {
+            const commit = await ghRequest('GET', `/repos/${GH_REPO}/git/commits/${sha}`);
+            if (!commit?.tree?.sha) throw new Error('Could not read commit tree.');
+            const tree = await ghRequest('GET', `/repos/${GH_REPO}/git/trees/${commit.tree.sha}?recursive=1`);
+            if (!Array.isArray(tree.tree) || tree.truncated) throw new Error('GitHub tree is incomplete. Update cancelled.');
+            return tree.tree.filter(x => x.type === 'blob' && !ignored.test(x.path));
+        };
 
         try {
-            const refData = await ghRequest('GET', `/repos/${GH_REPO}/git/ref/heads/${GH_BRANCH}`);
-            if (!refData?.object?.sha) throw new Error('Could not retrieve the latest commit SHA.');
+            const ref = await ghRequest('GET', `/repos/${GH_REPO}/git/ref/heads/${GH_BRANCH}`);
+            const latestSha = ref?.object?.sha;
+            if (!latestSha) throw new Error('Latest GitHub SHA not found.');
 
-            const commitData = await ghRequest('GET', `/repos/${GH_REPO}/git/commits/${refData.object.sha}`);
-
-            latestCommit = {
-                sha: refData.object.sha,
-                shortSha: refData.object.sha.slice(0, 7),
-                message: commitData?.message?.split('\n')[0] || '—',
-                author: commitData?.author?.name || 'unknown',
-                date: commitData?.author?.date
-                    ? new Date(commitData.author.date).toLocaleDateString('en-GB', {
-                        day: '2-digit',
-                        month: 'short',
-                        year: 'numeric',
-                    })
-                    : '—',
+            const latestData = await ghRequest('GET', `/repos/${GH_REPO}/git/commits/${latestSha}`);
+            const latestCommit = {
+                sha: latestSha,
+                shortSha: latestSha.slice(0, 7),
+                message: latestData.message?.split('\n')[0] || '—',
+                author: latestData.author?.name || 'Unknown',
+                date: latestData.author?.date ? new Date(latestData.author.date).toLocaleDateString('en-GB') : '—'
             };
+
+            let oldSha = readStoredSha();
+            if (oldSha === latestSha) {
+                await ctx.react('✅');
+                return ctx.reply(
+                    `✅ *${safeConfig('BOT_NAME', 'LUKA-XMD')} is up to date!*\n\n${sep}\n\n` +
+                    `📌 Version: \`${latestCommit.shortSha}\`\n🌿 Branch: ${GH_BRANCH}\n` +
+                    `👤 Author: ${latestCommit.author}\n📅 Date: ${latestCommit.date}\n\n_No new updates available._`
+                );
+            }
+
+            let oldTree = [];
+            let firstUpdate = false;
+
+            if (oldSha) {
+                try {
+                    oldTree = await getTree(oldSha);
+                } catch {
+                    oldSha = null;
+                }
+            }
+
+            if (!oldSha) {
+                firstUpdate = true;
+                await ctx.reply('ℹ️ No previous update record found. Preparing initial repository sync...');
+            }
+
+            const newTree = await getTree(latestSha);
+            const oldMap = new Map(oldTree.map(f => [f.path, f.sha]));
+            const newMap = new Map(newTree.map(f => [f.path, f.sha]));
+
+            const changed = firstUpdate
+                ? newTree
+                : newTree.filter(f => oldMap.get(f.path) !== f.sha);
+
+            const removed = firstUpdate
+                ? []
+                : oldTree.filter(f => !newMap.has(f.path));
+
+            if (!changed.length && !removed.length) {
+                storesha(latestSha);
+                await ctx.react('✅');
+                return ctx.reply('✅ *LUKA-XMD is already up to date.*');
+            }
+
+            await ctx.reply(
+                `🆕 *UPDATE AVAILABLE!*\n\n${sep}\n\n` +
+                `📦 Version: \`${latestCommit.shortSha}\`\n` +
+                `👤 Author: ${latestCommit.author}\n📅 Date: ${latestCommit.date}\n\n` +
+                `📥 Files to download: ${changed.length}\n` +
+                `🗑️ Files to remove: ${removed.length}\n\n⏳ Applying update...`
+            );
+
+            let written = 0;
+            let deleted = 0;
+            const errors = [];
+
+            for (const file of changed) {
+                try {
+                    const blob = await ghRequest('GET', `/repos/${GH_REPO}/git/blobs/${file.sha}`);
+                    if (!blob?.content || blob.encoding !== 'base64') throw new Error('Invalid GitHub file content.');
+
+                    const dest = safePath(file.path);
+                    const content = Buffer.from(blob.content.replace(/\s/g, ''), 'base64');
+
+                    if (blob.size !== undefined && content.length !== blob.size) throw new Error('Downloaded file size mismatch.');
+
+                    fs.mkdirSync(path.dirname(dest), { recursive: true });
+                    const temp = `${dest}.luka-update-tmp`;
+                    fs.writeFileSync(temp, content);
+                    fs.renameSync(temp, dest);
+                    written++;
+                } catch (error) {
+                    errors.push(`${file.path}: ${error.message}`);
+                }
+            }
+
+            if (errors.length) {
+                await ctx.react('❌');
+                return ctx.reply(
+                    `❌ *UPDATE INCOMPLETE*\n\n${sep}\n\n` +
+                    `✅ Downloaded: ${written}\n❌ Failed: ${errors.length}\n\n` +
+                    `${errors.slice(0, 8).join('\n').slice(0, 2500)}\n\n` +
+                    `⚠️ Update SHA was not saved. Fix the errors and run .update again.`
+                );
+            }
+
+            for (const file of removed) {
+                try {
+                    const dest = safePath(file.path);
+                    if (fs.existsSync(dest) && fs.statSync(dest).isFile()) {
+                        fs.unlinkSync(dest);
+                        deleted++;
+                    }
+                } catch (error) {
+                    errors.push(`${file.path}: ${error.message}`);
+                }
+            }
+
+            if (errors.length) {
+                await ctx.react('❌');
+                return ctx.reply(
+                    `⚠️ *UPDATE PARTIALLY COMPLETED*\n\n` +
+                    `${errors.slice(0, 8).join('\n').slice(0, 2000)}\n\n` +
+                    `Update SHA was not saved. Fix the errors and run .update again.`
+                );
+            }
+
+            const pkgChanged = changed.some(f => f.path === 'package.json');
+
+            if (pkgChanged) {
+                await ctx.reply('📦 *package.json changed.*\n\nInstalling dependencies...');
+                try {
+                    execSync('npm install --legacy-peer-deps', {
+                        cwd: root,
+                        encoding: 'utf8',
+                        timeout: 180000,
+                        stdio: 'pipe',
+                    });
+                } catch (error) {
+                    await ctx.react('❌');
+                    return ctx.reply(
+                        `❌ *Dependency installation failed.*\n\n` +
+                        `${String(error.stderr || error.message).slice(-2000)}\n\n` +
+                        `Update SHA was not saved. Fix the dependency issue and try again.`
+                    );
+                }
+            }
+
+            storesha(latestSha);
+
+            await ctx.reply(
+                `✅ *UPDATE SUCCESSFUL!*\n\n${sep}\n\n` +
+                `📌 New Version: \`${latestCommit.shortSha}\`\n` +
+                `📁 Files Updated: ${written}\n` +
+                `🗑️ Files Deleted: ${deleted}\n` +
+                `📦 Dependencies: ${pkgChanged ? 'Installed' : 'Unchanged'}\n\n` +
+                `♻️ Restarting ${safeConfig('BOT_NAME', 'LUKA-XMD')}...`
+            );
+
+            await ctx.react('✅');
+            setTimeout(() => process.exit(0), 2500);
+
         } catch (error) {
+            console.error('[LUKA UPDATE]', error);
             await ctx.react('❌');
             return ctx.reply(
-                `❌ *Could not reach GitHub*\n\n${sep}\n\n` +
-                `${error.message.slice(0, 200)}\n\nCheck your internet connection and repository access.`
+                `❌ *UPDATE FAILED*\n\n${sep}\n\n` +
+                `${String(error.message || error).slice(0, 1500)}\n\n` +
+                `No new SHA was saved. Please try again later.`
             );
         }
-
-        const storedSha = readStoredSha();
-
-        if (storedSha === latestCommit.sha) {
-            await ctx.react('✅');
-            return ctx.reply(
-                `✅ *${safeConfig('BOT_NAME', 'LUKA-XMD')} is up to date!*\n\n` +
-                `${sep}\n\n📌 Version: \`${latestCommit.shortSha}\`\n` +
-                `🌿 Branch: ${GH_BRANCH}\n👤 Author: ${latestCommit.author}\n` +
-                `📅 Date: ${latestCommit.date}\n\n_No new updates available._`
-            );
-        }
-
-        let changedFiles = [];
-        let commitLog = '';
-
-        try {
-            if (!storedSha) throw new Error('No previous SHA available.');
-
-            const compare = await ghRequest(
-                'GET',
-                `/repos/${GH_REPO}/compare/${storedSha}...${latestCommit.sha}`
-            );
-
-            changedFiles = (compare.files || []).map(file => ({
-                path: file.filename,
-                status: file.status,
-            }));
-
-            commitLog = (compare.commits || []).slice(-10).reverse().map(commit =>
-                `• ${commit.commit?.message?.split('\n')[0]?.slice(0, 60) || '—'}`
-            ).join('\n');
-        } catch {
-            try {
-                const treeData = await ghRequest(
-                    'GET',
-                    `/repos/${GH_REPO}/git/trees/${latestCommit.sha}?recursive=1`
-                );
-
-                changedFiles = (treeData.tree || [])
-                    .filter(file => file.type === 'blob')
-                    .map(file => ({ path: file.path, status: 'modified' }));
-            } catch (error) {
-                await ctx.react('❌');
-                return ctx.reply(`❌ Failed to retrieve repository files.\n${error.message}`);
-            }
-        }
-
-        const totalFiles = changedFiles.length;
-        const pkgChanged = changedFiles.some(file => file.path === 'package.json');
-        const toUpdate = changedFiles.filter(file => file.status !== 'removed');
-        const toRemove = changedFiles.filter(file => file.status === 'removed');
-
-        await ctx.reply(
-            `🆕 *Update Available!*\n\n${sep}\n\n` +
-            `📦 Latest: \`${latestCommit.shortSha}\`\n📅 Date: ${latestCommit.date}\n` +
-            `👤 By: ${latestCommit.author}\n\n` +
-            (commitLog ? `📝 *Recent changes:*\n${commitLog}\n\n` : '') +
-            `${sep}\n\n📁 ${totalFiles} file(s) found. Downloading...`
-        );
-
-        let written = 0;
-        let failed = 0;
-
-        for (const file of toUpdate) {
-            try {
-                const encodedPath = file.path.split('/').map(encodeURIComponent).join('/');
-                const raw = await ghRequest(
-                    'GET',
-                    `/repos/${GH_REPO}/contents/${encodedPath}?ref=${latestCommit.sha}`
-                );
-
-                if (!raw?.content || raw.encoding !== 'base64') {
-                    failed++;
-                    continue;
-                }
-
-                const content = Buffer.from(raw.content, 'base64');
-                const dest = path.resolve(process.cwd(), file.path);
-                const root = path.resolve(process.cwd());
-
-                if (!dest.startsWith(root + path.sep) && dest !== root) {
-                    failed++;
-                    continue;
-                }
-
-                fs.mkdirSync(path.dirname(dest), { recursive: true });
-                fs.writeFileSync(dest, content);
-                written++;
-            } catch {
-                failed++;
-            }
-        }
-
-        for (const file of toRemove) {
-            try {
-                const dest = path.resolve(process.cwd(), file.path);
-                const root = path.resolve(process.cwd());
-
-                if (dest.startsWith(root + path.sep) && fs.existsSync(dest) && fs.statSync(dest).isFile()) {
-                    fs.unlinkSync(dest);
-                }
-            } catch {}
-        }
-
-        if (pkgChanged) {
-            await ctx.reply('📦 package.json changed. Reinstalling dependencies...');
-
-            try {
-                execSync('npm install --legacy-peer-deps', {
-                    cwd: process.cwd(),
-                    encoding: 'utf8',
-                    timeout: 120000,
-                    stdio: 'pipe',
-                });
-            } catch (error) {
-                await ctx.reply(`⚠️ Dependency installation reported an issue:\n${String(error.message).slice(0, 200)}`);
-            }
-        }
-
-        storesha(latestCommit.sha);
-
-        await ctx.reply(
-            `✅ *Update Applied!*\n\n${sep}\n\n` +
-            `📌 New version: \`${latestCommit.shortSha}\`\n` +
-            `📁 Files written: ${written}\n⚠️ Files failed: ${failed}\n` +
-            `🔁 Dependencies changed: ${pkgChanged ? 'Yes' : 'No'}\n\n` +
-            `♻️ Restarting ${safeConfig('BOT_NAME', 'LUKA-XMD')}...`
-        );
-
-        await ctx.react('✅');
-        setTimeout(() => process.exit(0), 2500);
     },
 });
 
@@ -1323,3 +1345,4 @@ addCmd({
 });
 
 console.log(`✅ Owner and group commands loaded — ${safeConfig('BOT_NAME', 'LUKA-XMD')}`);
+
