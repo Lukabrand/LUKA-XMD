@@ -586,7 +586,6 @@ addCmd({
 });
 
 // SET OWNER
-
 addCmd({
     name: 'setowner',
     aliases: ['changeowner', 'setownernumber', 'ownernumber'],
@@ -595,19 +594,10 @@ addCmd({
     ownerOnly: true,
     handler: async (ctx) => {
         const num = ctx.text?.replace(/\D/g, '');
-
-        if (!num || num.length < 7) {
-            return ctx.reply('❌ Provide a valid number.\n\nExample: .setowner 255712345678');
-        }
-
+        if (!num || num.length < 7) return ctx.reply('❌ Provide a valid number.\n\nExample: .setowner 255712345678');
         await setSetting('OWNER_NUMBER', num);
-        config.OWNER_NUMBER = num;
-        config.OWNER = num;
-        config.ownerNumber = num;
-
-        await ctx.reply(
-            `✅ *Owner Number Updated*\n\nNew owner: +${num}\n\nRestart if owner permissions still use the old number.`
-        );
+        config.OWNER_NUMBER = config.OWNER = config.ownerNumber = num;
+        return ctx.reply(`✅ Owner updated: +${num}`);
     }
 });
 
