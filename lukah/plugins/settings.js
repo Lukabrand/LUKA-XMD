@@ -601,6 +601,7 @@ addCmd({
     }
 });
 
+// SET OWNERNAME
 addCmd({
     name: 'setownername',
     aliases: ['ownername'],
