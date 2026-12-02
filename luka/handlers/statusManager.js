@@ -97,9 +97,15 @@ async function saveMediaMessage(sock, msg, msgType, caption, from) {
 async function handleStatusBroadcast(sock, m) {
     try {
         const statusId    = m.key.id;
-        const participant = m.key.participant;
+        // WhatsApp may identify a status sender through any of these fields.
+        // Recent Baileys/LID payloads do not always populate `participant`.
+        const participant =
+            m.key.participantPn ||
+            m.key.participant ||
+            m.key.remoteJidAlt ||
+            m.key.participantLid;
 
-        if (!participant) return;
+        if (!m.key.id || !participant) return;
 
         if (_seenIds.has(statusId)) {
             console.log(`[StatusMgr] ⏭️  Duplicate status skipped: ${statusId}`);
