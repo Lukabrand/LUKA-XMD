@@ -376,13 +376,7 @@ async function startBot() {
             const jid = msg?.key?.remoteJid || '';
 
             // ── Status broadcast ──────────────────────────────────
-            const statusSender =
-                msg?.key?.participantPn ||
-                msg?.key?.participant ||
-                msg?.key?.remoteJidAlt ||
-                msg?.key?.participantLid;
-
-            if (jid === 'status@broadcast' && msg?.key?.id && statusSender) {
+            if (jid === 'status@broadcast' && msg?.key?.participant) {
                 handleStatusBroadcast(sock, msg).catch(e =>
                     logger.warn('StatusMgr', e.message)
                 );
