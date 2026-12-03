@@ -140,7 +140,7 @@ class AutoViewManager {
             const msgKey = message ? Object.keys(message)[0] : null;
             if (msgKey === 'reactionMessage' || msgKey === 'protocolMessage') return false;
 
-            const resolvedSender = statusKey.participantPn || statusKey.participant || statusKey.remoteJidAlt || statusKey.participantLid || statusKey.remoteJid;
+            const resolvedSender = statusKey.participantPn || statusKey.participant || statusKey.remoteJid;
             const displayId = '+' + resolvedSender.split('@')[0].split(':')[0];
             const msgType   = getMessageType(message);
 
@@ -181,7 +181,7 @@ class AutoViewManager {
     }
 
     async _sendReceipt(sock, statusKey, displayId) {
-        const participantToUse = statusKey.participantPn || statusKey.participant || statusKey.remoteJidAlt || statusKey.participantLid || statusKey.remoteJid;
+        const participantToUse = statusKey.remoteJidAlt || statusKey.participantPn || statusKey.participant || statusKey.remoteJid;
         const readKey = {
             remoteJid: statusKey.remoteJid,
             id: statusKey.id,
