@@ -8,6 +8,11 @@ const { getSetting, setSetting } = require('../../luka/db/database');
 
 const CONFIG_DB_KEY = 'autoreact_config';
 
+function isAutoLikeMasterEnabled() {
+    const value = getSetting('AUTO_LIKE_STATUS', config.AUTO_LIKE_STATUS ?? 'false');
+    return String(value).toLowerCase() === 'true';
+}
+
 const DEFAULT_REACT_CONFIG = {
 enabled: true,
 onlyOnOwnerReply: false,
@@ -294,6 +299,7 @@ markReacted(statusKey) {
 
 toggle(forceOff = false) {
     this.config.enabled = !forceOff;
+    if (forceOff) this._queue.length = 0;
     this.saveConfigImmediate();
     return this.config.enabled;
 }
@@ -455,7 +461,7 @@ getStats() {
 }
 
 enqueue(sock, statusKey) {
-    if (!this.config.enabled) return;
+    if (!isAutoLikeMasterEnabled() || !this.config.enabled) return;
     if (!statusKey || !statusKey.id) return;
     if (this.config.onlyOnOwnerReply) return;
     if (this.hasReacted(statusKey)) return;
@@ -492,6 +498,10 @@ _drain() {
 
 async _processNext() {
     while (this._queue.length > 0) {
+        if (!isAutoLikeMasterEnabled() || !this.config.enabled) {
+            this._queue.length = 0;
+            return;
+        }
         const item = this._queue.shift();
 
         const delay = Math.max(
@@ -505,6 +515,12 @@ async _processNext() {
             await new Promise(resolve => setTimeout(resolve, wait));
         }
 
+        // The switch may have been turned OFF while this item was waiting.
+        if (!isAutoLikeMasterEnabled() || !this.config.enabled) {
+            this._queue.length = 0;
+            return;
+        }
+
         await this._sendReaction(
             item.sock,
             item.statusKey,
@@ -515,6 +531,9 @@ async _processNext() {
 
 async _sendReaction(sock, statusKey, displayId) {
     try {
+        // Final guard immediately before any read/reaction is sent.
+        if (!isAutoLikeMasterEnabled() || !this.config.enabled) return;
+
         const resolvedJid =
             statusKey.participantPn ||
             statusKey.remoteJidAlt ||

@@ -119,6 +119,11 @@ addCmd({
             await setSetting('AUTO_LIKE_STATUS', value);
             config.AUTO_LIKE_STATUS = value === 'true';
 
+            // Sync the dedicated status-react manager with this master switch.
+            const { autoReactManager } = require('./autoreactstatus');
+            autoReactManager.toggle(value !== 'true');
+            if (value !== 'true') autoReactManager._queue.length = 0;
+
             await ctx.reply(
                 `✅ Auto-like status set to: *${formatBoolDisplay(value)}*\n\n` +
                 '⚠️ Auto-like works when auto-read status is also ON.'
