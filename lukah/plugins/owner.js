@@ -71,6 +71,26 @@ function ghRequest(method, apiPath, body = null) {
     });
 }
 
+
+// Download repository files from GitHub Raw (does not consume GitHub REST API quota).
+function ghRawRequest(repoPath, sha) {
+    return new Promise((resolve, reject) => {
+        const encodedPath = repoPath.split('/').map(encodeURIComponent).join('/');
+        const url = `https://raw.githubusercontent.com/${GH_REPO}/${sha}/${encodedPath}`;
+        https.get(url, { headers: { 'User-Agent': 'LUKA-XMD-Bot' } }, (res) => {
+            if (res.statusCode !== 200) {
+                res.resume();
+                return reject(new Error(`GitHub Raw returned HTTP ${res.statusCode}`));
+            }
+            const chunks = [];
+            res.on('data', chunk => chunks.push(chunk));
+            res.on('end', () => resolve(Buffer.concat(chunks)));
+        }).on('error', reject).setTimeout(30000, function () {
+            this.destroy(new Error('GitHub Raw request timed out'));
+        });
+    });
+}
+
 function getLocalGitSha() {
     try {
         return execSync('git rev-parse HEAD', {
@@ -466,13 +486,10 @@ addCmd({
 
             for (const file of changed) {
                 try {
-                    const blob = await ghRequest('GET', `/repos/${GH_REPO}/git/blobs/${file.sha}`);
-                    if (!blob?.content || blob.encoding !== 'base64') throw new Error('Invalid GitHub file content.');
-
                     const dest = safePath(file.path);
-                    const content = Buffer.from(blob.content.replace(/\s/g, ''), 'base64');
+                    const content = await ghRawRequest(file.path, latestSha);
 
-                    if (blob.size !== undefined && content.length !== blob.size) throw new Error('Downloaded file size mismatch.');
+                    if (file.size !== undefined && content.length !== file.size) throw new Error('Downloaded file size mismatch.');
 
                     fs.mkdirSync(path.dirname(dest), { recursive: true });
                     const temp = `${dest}.luka-update-tmp`;
