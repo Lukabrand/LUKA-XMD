@@ -20,10 +20,14 @@ function getManager() {
 }
 
 async function handleAutoReact(sock, key) {
+    const config = require('../../config/settings');
+    const { getSetting } = require('../../db/database');
+    const master = getSetting('AUTO_LIKE_STATUS', config.AUTO_LIKE_STATUS ?? 'false');
+    if (String(master).toLowerCase() !== 'true') return;
+
     const mgr = getManager();
     if (!mgr) {
         // Fallback: simple react if manager unavailable
-        const config = require('../../config/settings');
         const enabled = config.AUTO_LIKE_STATUS === true || config.AUTO_LIKE_STATUS === 'true';
         if (!enabled) return;
         try {
