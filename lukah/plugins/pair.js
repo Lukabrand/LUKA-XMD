@@ -27,10 +27,10 @@ addCmd({
     handler: async (ctx) => {
         const number = String(ctx.args?.[0] || ctx.text || '').replace(/\D/g, '');
         if (!number || number.length < 8 || number.length > 15) {
-            return ctx.reply('❌ Tumia: `.pair 255768619068`\nWeka country code bila +.');
+            return ctx.reply('❌ Usage: `.pair 255768619068`\nEnter the country code without the + sign.');
         }
         if (activePairs.has(number)) {
-            return ctx.reply('⏳ Pairing ya namba hii inaendelea. Subiri kidogo.');
+            return ctx.reply('⏳ Pairing is already in progress for this number. Please wait.');
         }
 
         const authDir = path.join(PAIR_DIR, number);
@@ -62,7 +62,7 @@ addCmd({
             pairSock.ev.on('creds.update', saveCreds);
             pairSock.ev.on('connection.update', ({ connection, lastDisconnect }) => {
                 if (connection === 'open') {
-                    ctx.reply(`✅ WhatsApp imeunganishwa kwa mafanikio: ${number}\nSession imehifadhiwa kwenye server.`).catch(() => {});
+                    ctx.reply(`✅ WhatsApp connected successfully: ${number}\nThe session has been saved on the server.`).catch(() => {});
                     activePairs.delete(number);
                 }
                 if (connection === 'close') {
@@ -76,7 +76,7 @@ addCmd({
 
             await sleep(1500);
             if (state.creds.registered) {
-                await ctx.reply(`ℹ️ Namba ${number} tayari ina session iliyounganishwa.\nSession folder: sessions/paired/${number}`);
+                await ctx.reply(`ℹ️ Number ${number} already has a linked session.\nSession folder: sessions/paired/${number}`);
                 activePairs.delete(number);
                 return;
             }
@@ -87,15 +87,15 @@ addCmd({
                 `🔐 *LUKA-XMD PAIRING CODE*\n\n` +
                 `📱 Number: ${number}\n` +
                 `🔑 Code: *${formatted}*\n\n` +
-                `Fungua WhatsApp kwenye simu hiyo:\n` +
+                `Open WhatsApp on that phone:\n` +
                 `Linked Devices → Link a Device → Link with phone number instead.\n` +
-                `Kisha weka code iliyo juu.\n\n` +
-                `⚠️ Usimpe mtu mwingine pairing code yako.`
+                `Then enter the code shown above.\n\n` +
+                `⚠️ Never share your pairing code with anyone.`
             );
         } catch (error) {
             activePairs.delete(number);
             if (pairSock) pairSock.end(undefined);
-            await ctx.reply(`❌ Pairing imeshindikana: ${error.message}`);
+            await ctx.reply(`❌ Pairing failed: ${error.message}`);
         }
     },
 });
