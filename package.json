@@ -4,18 +4,15 @@
   "description": "LUKA-XMD ⚡ - Modern WhatsApp Bot by Lukabrand",
   "main": "index.js",
   "type": "commonjs",
-
   "engines": {
     "node": "22.x",
     "npm": "10.x"
   },
-
   "scripts": {
     "start": "node --max-old-space-size=512 index.js",
     "dev": "node --max-old-space-size=512 index.js",
     "replit-install": "npm install --legacy-peer-deps --no-audit --no-fund"
   },
-
   "keywords": [
     "luka-xmd",
     "lukabrand",
@@ -23,21 +20,19 @@
     "whatsapp-md-bot",
     "whatsapp-automation"
   ],
-
   "author": "Lukabrand",
   "license": "MIT",
-
   "dependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
     "@hapi/boom": "^10.0.1",
     "@vitalets/google-translate-api": "^9.2.1",
-    "@whiskeysockets/baileys": "^7.0.0-rc.9",
+    "@whiskeysockets/baileys": "^7.3.0",
     "acrcloud": "^1.4.0",
     "adm-zip": "^0.5.18",
     "archiver": "^8.0.0",
     "audio-decode": "^2.2.3",
     "axios": "^1.15.2",
-    "baileys": "npm:@whiskeysockets/baileys@^7.0.0-rc.9",
+    "baileys": "npm:@whiskeysockets/baileys@^7.3.0",
     "better-sqlite3": "^12.9.0",
     "body-parser": "^2.2.2",
     "buffer": "^6.0.3",
@@ -66,18 +61,14 @@
     "util": "^0.12.5",
     "wa-sticker-formatter": "^4.4.4"
   },
-
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Lukabrand/LUKA-XMD.git"
   },
-
   "bugs": {
     "url": "https://github.com/Lukabrand/LUKA-XMD/issues"
   },
-
   "homepage": "https://github.com/Lukabrand/LUKA-XMD#readme",
-
   "devDependencies": {
     "javascript-obfuscator": "^5.4.3"
   }
