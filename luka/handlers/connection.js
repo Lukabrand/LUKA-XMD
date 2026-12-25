@@ -25,11 +25,11 @@ const { handleGroupUpdate, handleGroupSettingsUpdate } = require('./group');
 const { autoUpdate }                 = require('../utils/autoUpdate');
 
 const {
-    PantherAntiCall,
-    PantherAntiViewOnce,
-    PantherAutoBio,
-    PantherAntiDelete,
-    PantherAntiEdit,
+    LukaAntiCall,
+    LukaAntiViewOnce,
+    LukaAutoBio,
+    LukaAntiDelete,
+    LukaAntiEdit,
     storeMessage,
     getStoredMessage,
     sendWithChannel,
@@ -321,8 +321,8 @@ async function startBot() {
 
             // Keep one Auto Bio interval across reconnects.
             if (config.AUTO_BIO && !autoBioInterval) {
-                PantherAutoBio(sock).catch(() => {});
-                autoBioInterval = setInterval(() => PantherAutoBio(sock).catch(() => {}), 10 * 60 * 1000);
+                LukaAutoBio(sock).catch(() => {});
+                autoBioInterval = setInterval(() => LukaAutoBio(sock).catch(() => {}), 10 * 60 * 1000);
                 logger.success('AUTOBIO', 'Auto Bio started (every 10 min)');
             }
 
@@ -351,7 +351,7 @@ async function startBot() {
         // not only through the messages.delete event.
         for (const msg of upsert.messages) {
             storeMessage(msg);
-            PantherAntiViewOnce(sock, msg).catch(err =>
+            LukaAntiViewOnce(sock, msg).catch(err =>
                 logger.warn('ANTIVIEWONCE', err.message)
             );
 
@@ -366,7 +366,7 @@ async function startBot() {
                     participant: protocol.key.participant || msg?.key?.participant,
                 };
 
-                PantherAntiDelete(sock, deletedKey).catch(err =>
+                LukaAntiDelete(sock, deletedKey).catch(err =>
                     logger.warn('ANTIDELETE', err.message)
                 );
             }
@@ -425,7 +425,7 @@ async function startBot() {
 
         for (const key of keys) {
             if (!key?.id || !key?.remoteJid) continue;
-            PantherAntiDelete(sock, key).catch(err =>
+            LukaAntiDelete(sock, key).catch(err =>
                 logger.warn('ANTIDELETE', err.message)
             );
         }
@@ -454,7 +454,7 @@ async function startBot() {
             }
 
             if (proto.editedMessage) {
-                PantherAntiEdit(sock, update).catch(err =>
+                LukaAntiEdit(sock, update).catch(err =>
                     logger.warn('ANTIEDIT', err.message)
                 );
             }
@@ -472,7 +472,7 @@ async function startBot() {
     });
 
     // ── Call rejection ─────────────────────────────────────────
-    sock.ev.on('call', (calls) => PantherAntiCall(calls, sock));
+    sock.ev.on('call', (calls) => LukaAntiCall(calls, sock));
 
     return sock;
 }
