@@ -25,9 +25,19 @@ async function flushPersistentWrites() {
     if (pgPool && persistentError) throw persistentError;
 }
 
-const DB_DIR  = path.join(__dirname, '../GuruTech/sessions');
-const DB_PATH = path.join(DB_DIR, 'panther.db');
+const DB_DIR = path.join(__dirname, '../LukaTech/sessions');
+const DB_PATH = path.join(DB_DIR, 'luka.db');
+const LEGACY_DB_DIR = path.join(__dirname, '../GuruTech/sessions');
+const LEGACY_DB_PATH = path.join(LEGACY_DB_DIR, 'panther.db');
 if (!fs.existsSync(DB_DIR)) fs.mkdirSync(DB_DIR, { recursive: true });
+
+// One-time compatibility migration: preserve existing SQLite data on upgrades.
+if (!fs.existsSync(DB_PATH) && fs.existsSync(LEGACY_DB_PATH)) {
+    for (const suffix of ['', '-wal', '-shm']) {
+        const source = LEGACY_DB_PATH + suffix;
+        if (fs.existsSync(source)) fs.copyFileSync(source, DB_PATH + suffix);
+    }
+}
 
 const db = new Database(DB_PATH);
 
