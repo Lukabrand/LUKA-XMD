@@ -3,7 +3,7 @@
   "version": "5.0.0",
   "description": "LUKA-XMD - A Powerful Multi-Device WhatsApp Bot built by ʟᴜᴋᴀʙʀᴀɴᴅ to Enhance Your WhatsApp Experience",
   "logo": "https://i.imgur.com/9VP31oG.png",
-  "keywords": ["luka-xmd", "koyoteh", "whatsapp-bot", "luka-xmd-md"],
+  "keywords": ["luka-xmd", "lukabrand", "whatsapp-bot", "luka-xmd"],
   "success_url": "/",
   "stack": "heroku-24",
   "env": {
