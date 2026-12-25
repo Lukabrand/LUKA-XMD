@@ -25,7 +25,7 @@ RUN npm install --legacy-peer-deps --no-audit --no-fund \
 COPY . .
 
 # Create runtime directories the bot expects
-RUN mkdir -p sessions guru/database
+RUN mkdir -p sessions luka/LukaTech/sessions
 
 # Remove Replit-only files that have no meaning inside the container
 RUN rm -f .replit replit.md 2>/dev/null || true
