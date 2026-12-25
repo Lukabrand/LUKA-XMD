@@ -7,9 +7,9 @@ const LUKA_API_FALLBACK = process.env.LUKA_API_FALLBACK || process.env.GIFTED_AP
 exports.LUKA_API_KEY = LUKA_API_KEY;
 exports.LUKA_API_FALLBACK = LUKA_API_FALLBACK;
 
-// Backwards-compatible names for any older plugin importing Panther keys.
-exports.PANTHER_API_KEY = LUKA_API_KEY;
-exports.PANTHER_API_FALLBACK = LUKA_API_FALLBACK;
+// Backwards-compatible names for any older plugin importing Luka keys.
+exports.LUKA_API_KEY = LUKA_API_KEY;
+exports.LUKA_API_FALLBACK = LUKA_API_FALLBACK;
 
 exports.GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 exports.OPENAI_API_KEY = process.env.OPENAI_API_KEY || '';
