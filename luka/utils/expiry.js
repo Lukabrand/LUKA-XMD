@@ -200,7 +200,7 @@ async function checkExpiry({ onExpire, onWarn, exitOnExpiry = true } = {}) {
                 `⏳ *Time left:*  ${countdown}\n` +
                 `${expiryBar(days, 30)}\n\n` +
                 `📞 *Renew now:*  https://wa.me/255768619068\n` +
-                `💬 Contact *GuruTech* before it's too late!\n\n` +
+                `💬 Contact *LUKABRAND* before it's too late!\n\n` +
                 `_${process.env.BOT_NAME || 'LUKA-XMD'}_`;
 
             logger.warn('EXPIRY',
