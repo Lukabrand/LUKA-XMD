@@ -12,7 +12,6 @@ const _readmore = _more.repeat(4001);
 const { addCmd, addTrigger, getAllCmds } = require('../../luka/handlers/loader');
 const { gmdProgress, runtime, fmtBytes } = require('../../luka/utils/gmdFunctions');
 const { daysUntil, fmtDate, parseExpiryDate, fmtCountdown, expiryBar, expiryLine } = require('../../luka/utils/expiry');
-const {} = require('../../luka/utils/gmdFunctions2');
 const config = require('../../luka/config/settings');
 const moment = require('moment-timezone');
 const { sendButtons } = require('../../luka/utils/gmdFunctions2');
@@ -265,8 +264,7 @@ addCmd({
                     text:
                         `*Bot Speed*\n\n` +
                         `⚡ Pong: ${responseTime}ms\n\n` +
-                        `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ʟᴜᴋᴀʙʀᴀɴᴅ*`
-                },
+                        `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ʟᴜᴋᴀʙʀᴀɴᴅ*`},
                 { quoted: ctx.m }
             );
         }
@@ -434,9 +432,9 @@ addCmd({
             `◈ ${config.CHANNEL_NAME}`;
 
         if (ppUrl) {
-            await ctx.sock.sendMessage(ctx.from, { image: { url: ppUrl }, caption: msg }, { quoted: ctx.m });
+            await ctx.sock.sendMessage(ctx.from, { image: { url: ppUrl }, caption: msg}, { quoted: ctx.m });
         } else {
-            await ctx.sock.sendMessage(ctx.from, { text: msg }, { quoted: ctx.m });
+            await ctx.sock.sendMessage(ctx.from, { text: msg}, { quoted: ctx.m });
         }
     },
 });
@@ -482,7 +480,7 @@ addCmd({
                         : `✅ Licence is valid.\n`) +
                 `\n◈ ${config.CHANNEL_NAME}`;
 
-            await ctx.sock.sendMessage(ctx.from, { text }, { quoted: ctx.m });
+            await ctx.sock.sendMessage(ctx.from, { text}, { quoted: ctx.m });
         } catch { await ctx.reply('❌ Error reading expiry status.'); }
     },
 });
@@ -523,13 +521,13 @@ async function sendCategoryDetail(ctx, cat, allCmds) {
         try {
             return await ctx.sock.sendMessage(
                 ctx.from,
-                { image: { url: MENU_IMAGE }, caption: out },
+                { image: { url: MENU_IMAGE }, caption: out},
                 { quoted: ctx.m }
             );
         } catch {
             return ctx.sock.sendMessage(
                 ctx.from,
-                { text: out },
+                { text: out},
                 { quoted: ctx.m }
             );
         }
@@ -560,12 +558,10 @@ addCmd({
                 try {
                     await ctx.sock.sendMessage(ctx.from, {
                         image: { url: MENU_IMAGE },
-                        caption: out
-                    }, { quoted: ctx.m });
+                        caption: out}, { quoted: ctx.m });
                 } catch {
                     await ctx.sock.sendMessage(ctx.from, {
-                        text: out
-                    }, { quoted: ctx.m });
+                        text: out}, { quoted: ctx.m });
                 }
             });
         };

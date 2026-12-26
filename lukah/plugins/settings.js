@@ -185,7 +185,7 @@ addCmd({
         if (!ctx.isBotAdmin) {
             return ctx.sock.sendMessage(
                 ctx.from,
-                { text: '❌ I need to be an *admin* to remove members.' },
+                { text: '❌ I need to be an *admin* to remove members.'},
                 { quoted: ctx.m }
             );
         }
