@@ -1,7 +1,7 @@
 
 'use strict';
 
-const { addCmd, addTrigger } = require('../../luka/handlers/loader');
+const { addCmd, addTrigger } = require('../commandReplies');
 const { getStatusReport } = require('../../luka/utils/statusEngine');
 
 const {
@@ -11,7 +11,7 @@ const {
 
 const { numberToJid, cleanJid } = require('../../luka/utils/helpers');
 const config = require('../../luka/config/settings');
-const { channelCtx, sendButtons } = require('../../luka/utils/gmdFunctions2');
+const { sendButtons } = require('../../luka/utils/gmdFunctions2');
 
 const { execSync } = require('child_process');
 const fs = require('fs');
@@ -651,12 +651,19 @@ addCmd({
                         merchant_url: `https://wa.me/${safeConfig('OWNER_NUMBER')}`,
                     }),
                 },
+                {
+                    name: 'cta_url',
+                    buttonParamsJson: JSON.stringify({
+                        display_text: '📡 Join Channel',
+                        url: safeConfig('CHANNEL_URL'),
+                        merchant_url: safeConfig('CHANNEL_URL'),
+                    }),
+                },
             ],
         }, { quoted: ctx.m }).catch(async () => {
             await ctx.sock.sendMessage(ctx.from, {
                 image: { url: REPO_IMAGE },
                 caption: `${card}\n\n_${FOOTER}_`,
-                contextInfo: channelCtx(),
             }, { quoted: ctx.m }).catch(() => ctx.reply(`${card}\n\n_${FOOTER}_`));
         });
 
@@ -693,7 +700,7 @@ addCmd({
             `📞 Number: +${safeConfig('OWNER_NUMBER')}\n` +
             `💬 WhatsApp: wa.me/${safeConfig('OWNER_NUMBER')}\n\n` +
             `✦ ───────────── ✦\n\n` +
-            `` +
+            `📡 *OFFICIAL CHANNEL*\n${safeConfig('CHANNEL_URL')}\n\n` +
             `✦ ───────────── ✦\n\n` +
             `🌐 *GITHUB REPOSITORY*\n` +
             `github.com/Lukabrand/LUKA-XMD\n\n` +
@@ -718,6 +725,14 @@ addCmd({
                 {
                     name: 'cta_url',
                     buttonParamsJson: JSON.stringify({
+                        display_text: '📡 Join Channel',
+                        url: safeConfig('CHANNEL_URL'),
+                        merchant_url: safeConfig('CHANNEL_URL'),
+                    }),
+                },
+                {
+                    name: 'cta_url',
+                    buttonParamsJson: JSON.stringify({
                         display_text: '🌐 View on GitHub',
                         url: 'https://github.com/Lukabrand/LUKA-XMD',
                         merchant_url: 'https://github.com/Lukabrand/LUKA-XMD',
@@ -728,7 +743,6 @@ addCmd({
             await ctx.sock.sendMessage(ctx.from, {
                 image: ownerImage,
                 caption: `${ownerCard}\n\n_${FOOTER}_`,
-                contextInfo: channelCtx(),
             }, { quoted: ctx.m }).catch(() => ctx.reply(`${ownerCard}\n\n_${FOOTER}_`));
         });
 
@@ -1077,8 +1091,7 @@ addCmd({
                 (newVal
                     ? 'Anti-edit setting enabled. Edited-message detection also requires a working message-update handler.'
                     : 'Anti-edit setting disabled.') +
-                ``,
-            contextInfo: channelCtx(),
+                `\n\n◈ ${safeConfig('CHANNEL_NAME', safeConfig('CHANNEL_URL'))}`,
         }, { quoted: ctx.m });
     },
 });

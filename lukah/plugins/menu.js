@@ -9,10 +9,9 @@
 const _more     = String.fromCharCode(8206);
 const _readmore = _more.repeat(4001);
 
-const { addCmd, addTrigger, getAllCmds } = require('../../luka/handlers/loader');
+const { addCmd, addTrigger, getAllCmds } = require('../commandReplies');
 const { gmdProgress, runtime, fmtBytes } = require('../../luka/utils/gmdFunctions');
 const { daysUntil, fmtDate, parseExpiryDate, fmtCountdown, expiryBar, expiryLine } = require('../../luka/utils/expiry');
-const { channelCtx } = require('../../luka/utils/gmdFunctions2');
 const config = require('../../luka/config/settings');
 const moment = require('moment-timezone');
 const { sendButtons } = require('../../luka/utils/gmdFunctions2');
@@ -267,8 +266,7 @@ addCmd({
                     text:
                         `*Bot Speed*\n\n` +
                         `⚡ Pong: ${responseTime}ms\n\n` +
-                        `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ʟᴜᴋᴀʙʀᴀɴᴅ*`,
-                    contextInfo: channelCtx()
+                        `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ʟᴜᴋᴀʙʀᴀɴᴅ*`
                 },
                 { quoted: ctx.m }
             );
@@ -308,8 +306,7 @@ addCmd({
                     `📅 *Date:*     ${now('DD MMM YYYY')}\n` +
                     `🕐 *Time:*     ${now('hh:mm A')}\n\n` +
                     `*🔒 LICENCE*\n${expiryLine()}\n\n` +
-                    ``,
-                contextInfo: channelCtx(),
+                    `◈ ${config.CHANNEL_NAME}`,
             },
             { quoted: ctx.m }
         );
@@ -349,7 +346,7 @@ addCmd({
             `👑 *Owner:*   ${config.OWNER_NAME}\n` +
             `⚙️ *Prefix:*  ${config.BOT_PREFIX}\n` +
             `🌍 *Mode:*    ${config.MODE}\n\n` +
-            ``;
+            `◈ ${config.CHANNEL_NAME}`;
 
         try {
             await ctx.sock.sendMessage(
@@ -358,7 +355,6 @@ addCmd({
                     image:    { url: MENU_IMAGE },
                     caption,
                     mentions: [ctx.sender],
-                    contextInfo: channelCtx(),
                 },
                 { quoted: ctx.m }
             );
@@ -368,7 +364,6 @@ addCmd({
                 {
                     text:     caption,
                     mentions: [ctx.sender],
-                    contextInfo: channelCtx(),
                 },
                 { quoted: ctx.m }
             );
@@ -410,8 +405,7 @@ addCmd({
                     `📅 *Date:*     ${now('DD MMM YYYY')}\n` +
                     `🕐 *Time:*     ${now('hh:mm:ss A')}\n\n` +
                     `*🔒 Licence:*\n${expiryLine()}\n\n` +
-                    ``,
-                contextInfo: channelCtx(),
+                    `◈ ${config.CHANNEL_NAME}`,
             },
             { quoted: ctx.m }
         );
@@ -442,12 +436,12 @@ addCmd({
             `💬 *Group:*   ${ctx.isGroup ? (ctx.groupName || 'Yes') : 'Private Chat'}\n` +
             `🖼️ *Photo:*   ${ppUrl ? '✅ Has profile pic' : '❌ No profile pic'}\n` +
             `🕐 *Time:*    ${now('hh:mm A')}\n\n` +
-            ``;
+            `◈ ${config.CHANNEL_NAME}`;
 
         if (ppUrl) {
-            await ctx.sock.sendMessage(ctx.from, { image: { url: ppUrl }, caption: msg, contextInfo: channelCtx() }, { quoted: ctx.m });
+            await ctx.sock.sendMessage(ctx.from, { image: { url: ppUrl }, caption: msg }, { quoted: ctx.m });
         } else {
-            await ctx.sock.sendMessage(ctx.from, { text: msg, contextInfo: channelCtx() }, { quoted: ctx.m });
+            await ctx.sock.sendMessage(ctx.from, { text: msg }, { quoted: ctx.m });
         }
     },
 });
@@ -464,7 +458,7 @@ addCmd({
         await ctx.react('💯');
         try {
             const raw = process.env.EXPIRY_DATE;
-            if (!raw?.trim()) return ctx.reply(`*🔒 LICENCE STATUS*\n${config.BOT_NAME}\n\n✅ *No expiry configured.*\nThis bot runs indefinitely.`);
+            if (!raw?.trim()) return ctx.reply(`*🔒 LICENCE STATUS*\n${config.BOT_NAME}\n\n✅ *No expiry configured.*\nThis bot runs indefinitely.\n\n◈ ${config.CHANNEL_NAME}`);
             const exp    = parseExpiryDate(raw);
             if (!exp) return ctx.reply('✅ No expiry date set.');
             const days   = daysUntil(exp);
@@ -492,9 +486,9 @@ addCmd({
                     : days <= 7
                         ? `⚠️ Renew before expiry!\n📞 Contact: wa.me/254105521300\n`
                         : `✅ Licence is valid.\n`) +
-                ``;
+                `\n◈ ${config.CHANNEL_NAME}`;
 
-            await ctx.sock.sendMessage(ctx.from, { text, contextInfo: channelCtx() }, { quoted: ctx.m });
+            await ctx.sock.sendMessage(ctx.from, { text }, { quoted: ctx.m });
         } catch { await ctx.reply('❌ Error reading expiry status.'); }
     },
 });
@@ -520,7 +514,7 @@ async function sendCategoryDetail(ctx, cat, allCmds) {
         out += `\n`;
     });
     out += `${DIV}\n`;
-    out += ``;
+    out += `◈ ${config.CHANNEL_NAME}`;
 
     return sendButtons(ctx.sock, ctx.from, {
         title:  `${cat.icon} ${cat.label}`,
@@ -535,13 +529,13 @@ async function sendCategoryDetail(ctx, cat, allCmds) {
         try {
             return await ctx.sock.sendMessage(
                 ctx.from,
-                { image: { url: MENU_IMAGE }, caption: out, contextInfo: channelCtx() },
+                { image: { url: MENU_IMAGE }, caption: out },
                 { quoted: ctx.m }
             );
         } catch {
             return ctx.sock.sendMessage(
                 ctx.from,
-                { text: out, contextInfo: channelCtx() },
+                { text: out },
                 { quoted: ctx.m }
             );
         }
@@ -573,13 +567,11 @@ addCmd({
                 try {
                     await ctx.sock.sendMessage(ctx.from, {
                         image: { url: MENU_IMAGE },
-                        caption: out,
-                        contextInfo: channelCtx()
+                        caption: out
                     }, { quoted: ctx.m });
                 } catch {
                     await ctx.sock.sendMessage(ctx.from, {
-                        text: out,
-                        contextInfo: channelCtx()
+                        text: out
                     }, { quoted: ctx.m });
                 }
             });

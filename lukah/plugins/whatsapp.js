@@ -1,6 +1,6 @@
 'use strict';
 
-const { addCmd } = require('../../luka/handlers/loader');
+const { addCmd } = require('../commandReplies');
 const { cleanJid } = require('../../luka/utils/helpers');
 
 // Resolve target JID from quoted reply, mention, or phone-number arg

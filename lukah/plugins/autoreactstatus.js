@@ -2,7 +2,7 @@
 
 const db = require('../../luka/db/database');
 const { getBotName } = require('../botname');
-const { addCmd } = require('../../luka/handlers/loader');
+const { addCmd } = require('../commandReplies');
 const config = require('../../luka/config/settings');
 const { getSetting, setSetting } = require('../../luka/db/database');
 

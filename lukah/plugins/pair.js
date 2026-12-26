@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const pino = require('pino');
 const NodeCache = require('node-cache');
-const { addCmd } = require('../../luka/handlers/loader');
+const { addCmd } = require('../commandReplies');
 const {
     makeWASocket,
     useMultiFileAuthState,

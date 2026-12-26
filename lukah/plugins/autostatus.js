@@ -5,9 +5,8 @@
 // ║  Owner control for the Status Manager                          ║
 // ╰═══〘〘━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━〙〙═══╯
 
-const { addCmd }                    = require('../../luka/handlers/loader');
+const { addCmd }                    = require('../commandReplies');
 const { getAutoStatusSettings }     = require('../statusManager');
-const { channelCtx }                = require('../../luka/utils/gmdFunctions2');
 const config                        = require('../../luka/config/settings');
 
 // Initialise global runtime flags if not set
@@ -59,8 +58,7 @@ addCmd({
                                 `Valid options\n` +
                                 `  view   on|off\n` +
                                 `  react  on|off\n\n` +
-                                ``,
-                            contextInfo: channelCtx(),
+                                `◈ ${config.CHANNEL_NAME}`,
                         },
                         { quoted: ctx.m }
                     );
@@ -72,8 +70,7 @@ addCmd({
                     text:
                         `*AUTOSTATUS UPDATED*\n${config.BOT_NAME}\n\n` +
                         `${changed}\n\n` +
-                        ``,
-                    contextInfo: channelCtx(),
+                        `◈ ${config.CHANNEL_NAME}`,
                 },
                 { quoted: ctx.m }
             );
@@ -109,8 +106,7 @@ addCmd({
                     `*TOGGLE COMMANDS*\n` +
                     `  ${config.BOT_PREFIX}autoviewstatus on|off\n` +
                     `  ${config.BOT_PREFIX}autoreactstatus on|off\n\n` +
-                    ``,
-                contextInfo: channelCtx(),
+                    `◈ ${config.CHANNEL_NAME}`,
             },
             { quoted: ctx.m }
         );

@@ -1,6 +1,6 @@
 'use strict';
 
-const { addCmd } = require('../../luka/handlers/loader');
+const { addCmd } = require('../commandReplies');
 const config = require('../../luka/config/settings');
 const { sendButtons } = require('../../luka/utils/gmdFunctions2');
 

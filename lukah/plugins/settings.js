@@ -1,7 +1,7 @@
 
 'use strict';
 
-const { addCmd, addTrigger } = require('../../luka/handlers/loader');
+const { addCmd, addTrigger } = require('../commandReplies');
 const {
     getSetting, setSetting, getGroupSettings, setGroupSetting,
     resetSetting, resetAllSettings, getSudoNumbers, clearAllSudo,
@@ -10,7 +10,7 @@ const {
 
 const config = require('../../luka/config/settings');
 const moment = require('moment-timezone');
-const { channelCtx, sendButtons } = require('../../luka/utils/gmdFunctions2');
+const { sendButtons } = require('../../luka/utils/gmdFunctions2');
 
 function parseBooleanInput(input) {
     if (input === undefined || input === null) return null;
@@ -190,7 +190,7 @@ addCmd({
         if (!ctx.isBotAdmin) {
             return ctx.sock.sendMessage(
                 ctx.from,
-                { text: '❌ I need to be an *admin* to remove members.', contextInfo: channelCtx() },
+                { text: '❌ I need to be an *admin* to remove members.' },
                 { quoted: ctx.m }
             );
         }
