@@ -4,6 +4,7 @@
 const { addCmd } = require('../../luka/handlers/loader');
 const config = require('../../luka/config/settings');
 const axios = require('axios');
+const { channelCtx } = require('../../luka/utils/gmdFunctions2');
 const { getGiftedApiKeys } = require('../keys');
 
 const API_TIMEOUT = 60000;
@@ -562,7 +563,9 @@ async function sendAudio(ctx, query, directOnly = false) {
         audio: resolved.buffer,
         mimetype: 'audio/mpeg',
         ptt: false,
-        fileName: `${cleanTitle(resolved.title || query)}.mp3`}, { quoted: ctx.m });
+        fileName: `${cleanTitle(resolved.title || query)}.mp3`,
+        contextInfo: channelCtx()
+    }, { quoted: ctx.m });
 
     await ctx.react('✅');
 }
@@ -614,7 +617,9 @@ async function sendVideo(ctx, query) {
             (resolved.duration
                 ? `⏱️ ${formatDuration(resolved.duration)}\n`
                 : '') +
-            `\n${config.BOT_NAME || 'LUKA-XMD'}\n${FOOTER}`}, { quoted: ctx.m });
+            `\n${config.BOT_NAME || 'LUKA-XMD'}\n${FOOTER}`,
+        contextInfo: channelCtx()
+    }, { quoted: ctx.m });
 
     await ctx.react('✅');
 }

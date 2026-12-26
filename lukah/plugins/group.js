@@ -2,6 +2,7 @@
 
 const { addCmd } = require('../../luka/handlers/loader');
 const config = require('../../luka/config/settings');
+const { channelCtx } = require('../../luka/utils/gmdFunctions2');
 
 // ── HELPERS ──────────────────────────────────────────────────
 
@@ -74,7 +75,9 @@ async function sendTags(ctx, title, members) {
 
     await ctx.sock.sendMessage(ctx.from, {
         text,
-        mentions}, { quoted: ctx.m });
+        mentions,
+        contextInfo: channelCtx()
+    }, { quoted: ctx.m });
 }
 
 // ── 1. MUTE ──────────────────────────────────────────────────
@@ -390,7 +393,9 @@ addCmd({
         await ctx.sock.sendMessage(ctx.from, {
             text: `📢 *EVERYONE*\n${message}\n\n` +
                 mentions.map(j => `@${j.split('@')[0]}`).join(' '),
-            mentions}, { quoted: ctx.m });
+            mentions,
+            contextInfo: channelCtx()
+        }, { quoted: ctx.m });
     }
 });
 
@@ -407,7 +412,9 @@ addCmd({
         await ctx.sock.sendMessage(ctx.from, {
             text: `🔔 *ATTENTION MEMBERS*\n${ctx.args.join(' ') || 'Please pay attention.'}\n\n` +
                 mentions.map(j => `@${j.split('@')[0]}`).join(' '),
-            mentions}, { quoted: ctx.m });
+            mentions,
+            contextInfo: channelCtx()
+        }, { quoted: ctx.m });
     }
 });
 
@@ -423,7 +430,9 @@ addCmd({
         const mentions = members.map(m => m.id);
         await ctx.sock.sendMessage(ctx.from, {
             text: ctx.args.join(' ') || '📢 Attention everyone!',
-            mentions}, { quoted: ctx.m });
+            mentions,
+            contextInfo: channelCtx()
+        }, { quoted: ctx.m });
     }
 });
 
@@ -474,6 +483,8 @@ addCmd({
         await ctx.sock.sendMessage(ctx.from, {
             text: `👑 *GROUP ADMINS*\n\n${ctx.args.join(' ') || 'Attention admins!'}\n\n` +
                 mentions.map(j => `👑 @${j.split('@')[0]}`).join('\n'),
-            mentions}, { quoted: ctx.m });
+            mentions,
+            contextInfo: channelCtx()
+        }, { quoted: ctx.m });
     }
 });
