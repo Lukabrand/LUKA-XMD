@@ -9,7 +9,7 @@
 const _more     = String.fromCharCode(8206);
 const _readmore = _more.repeat(4001);
 
-const { addCmd, addTrigger, getAllCmds } = require('../commandReplies');
+const { addCmd, addTrigger, getAllCmds } = require('../../luka/handlers/loader');
 const { gmdProgress, runtime, fmtBytes } = require('../../luka/utils/gmdFunctions');
 const { daysUntil, fmtDate, parseExpiryDate, fmtCountdown, expiryBar, expiryLine } = require('../../luka/utils/expiry');
 const { channelCtx } = require('../../luka/utils/gmdFunctions2');
@@ -106,7 +106,6 @@ addCmd({
     category: 'general',
 
     handler: async (ctx) => {
-        await ctx.react('📸');
         const allCmds = getAllCmds();
         const p = config.BOT_PREFIX || '.';
         const arg = ctx.args?.[0]?.toLowerCase();
@@ -223,7 +222,6 @@ addCmd({
     category: 'general',
 
     handler: async (ctx) => {
-        await ctx.react('🔍');
         const startTime = process.hrtime();
 
         // Simulate a short delay like the original ping implementation
@@ -285,7 +283,6 @@ addCmd({
     desc: 'Show detailed bot information',
     category: 'general',
     handler: async (ctx) => {
-        await ctx.react('🧩');
         const mem    = process.memoryUsage();
         const uptime = runtime(process.uptime() * 1000);
         const memPct = Math.round((mem.heapUsed / mem.heapTotal) * 10);
@@ -325,7 +322,6 @@ addCmd({
     desc: 'Confirm the bot is running',
     category: 'general',
     handler: async (ctx) => {
-        await ctx.react('🌈');
         const mem     = process.memoryUsage();
         const uptime  = runtime(process.uptime() * 1000);
         const memPct  = Math.round((mem.heapUsed / mem.heapTotal) * 10);
@@ -385,7 +381,6 @@ addCmd({
     desc: 'Show bot uptime and system stats',
     category: 'general',
     handler: async (ctx) => {
-        await ctx.react('❤️');
         const mem     = process.memoryUsage();
         const uptime  = runtime(process.uptime() * 1000);
         const memPct  = Math.round((mem.heapUsed / mem.heapTotal) * 100);
@@ -427,7 +422,6 @@ addCmd({
     desc: 'Show your personal info card',
     category: 'general',
     handler: async (ctx) => {
-        await ctx.react('🙌');
         const number = numFromJid(ctx.sender);
         let ppUrl = null;
         try { ppUrl = await ctx.sock.profilePictureUrl(ctx.sender, 'image'); } catch {}
@@ -461,7 +455,6 @@ addCmd({
     desc: 'Check bot licence expiry in detail',
     category: 'general',
     handler: async (ctx) => {
-        await ctx.react('💯');
         try {
             const raw = process.env.EXPIRY_DATE;
             if (!raw?.trim()) return ctx.reply(`*🔒 LICENCE STATUS*\n${config.BOT_NAME}\n\n✅ *No expiry configured.*\nThis bot runs indefinitely.\n\n◈ ${config.CHANNEL_NAME}`);
@@ -561,7 +554,6 @@ addCmd({
     category: 'general',
 
     handler: async (ctx) => {
-        await ctx.react('🎬');
         const allCmds = getAllCmds();
         const p = config.BOT_PREFIX || '.';
         const arg = ctx.args[0]?.toLowerCase();

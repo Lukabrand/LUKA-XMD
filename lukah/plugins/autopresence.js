@@ -1,6 +1,6 @@
 'use strict';
 
-const { addCmd } = require('../commandReplies');
+const { addCmd } = require('../../luka/handlers/loader');
 const { getSetting, setSetting } = require('../../luka/db/database');
 const config = require('../../luka/config/settings');
 
@@ -18,7 +18,6 @@ function registerCommand(name, type, key) {
         ownerOnly: true,
 
         async handler(ctx) {
-            await ctx.react('🔊');
             const action = (ctx.args || []).join(' ').trim().toLowerCase();
             const flags = global.autoPresenceFlags;
 

@@ -1,5 +1,5 @@
 'use strict';
-const { addCmd } = require('../commandReplies');
+const { addCmd } = require('../../luka/handlers/loader');
 const axios      = require('axios');
 const config     = require('../../luka/config/settings');
 const { channelCtx } = require('../../luka/utils/gmdFunctions2');
@@ -12,7 +12,6 @@ addCmd({
     desc: 'Get a user\'s profile picture',
     category: 'general',
     handler: async (ctx) => {
-        await ctx.react('⚡');
         const target = ctx.m.message?.extendedTextMessage?.contextInfo?.participant
             || (ctx.args[0] ? ctx.args[0].replace(/\D/g, '') + '@s.whatsapp.net' : ctx.sender);
 
@@ -37,7 +36,6 @@ addCmd({
     usage: 'vcard <number>',
     category: 'general',
     handler: async (ctx) => {
-        await ctx.react('🔥');
         const number = ctx.args[0]?.replace(/\D/g, '');
         if (!number) return ctx.sock.sendMessage(ctx.from, { text: '❌ Provide a phone number.\n\nExample: `.vcard 254712345678`', contextInfo: channelCtx() }, { quoted: ctx.m });
         const jid  = number + '@s.whatsapp.net';
@@ -55,7 +53,6 @@ addCmd({
     desc: 'Get info about a user',
     category: 'general',
     handler: async (ctx) => {
-        await ctx.react('💚');
         const target = ctx.m.message?.extendedTextMessage?.contextInfo?.participant || ctx.sender;
         const number = target.split('@')[0];
         let ppUrl = 'None';
@@ -196,7 +193,6 @@ addCmd({
     usage: 'mention @user <message>',
     category: 'general',
     handler: async (ctx) => {
-        await ctx.react('🚀');
         const target = ctx.m.message?.extendedTextMessage?.contextInfo?.participant;
         if (!target) return ctx.reply('❌ Reply to a user\'s message.');
         const msg = ctx.text || 'Hey!';

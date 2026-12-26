@@ -1,7 +1,7 @@
 "use strict";
 
 const sharp = require("sharp");
-const { addCmd } = require("../commandReplies");
+const { addCmd } = require("../../luka/handlers/loader");
 
 const FOOTER = "ᴘᴏᴡᴇʀᴇᴅ ʙʏ ʟᴜᴋᴀʙʀᴀɴᴅ";
 
@@ -165,7 +165,6 @@ addCmd({
     category: "tools",
 
     handler: async (ctx) => {
-        await ctx.react('📸');
         const { args, reply } = ctx;
 
         if (!args || args.length < 2) {

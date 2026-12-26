@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const pino = require('pino');
 const NodeCache = require('node-cache');
-const { addCmd } = require('../commandReplies');
+const { addCmd } = require('../../luka/handlers/loader');
 const {
     makeWASocket,
     useMultiFileAuthState,
@@ -25,7 +25,6 @@ addCmd({
     usage: 'pair <countrycode+number>',
     category: 'whatsapp',
     handler: async (ctx) => {
-        await ctx.react('🤖');
         const number = String(ctx.args?.[0] || ctx.text || '').replace(/\D/g, '');
         if (!number || number.length < 8 || number.length > 15) {
             return ctx.reply('❌ Usage: `.pair 255768619068`\nEnter the country code without the + sign.');

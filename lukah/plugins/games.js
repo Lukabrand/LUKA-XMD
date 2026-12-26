@@ -1,6 +1,6 @@
 'use strict';
 
-const { addCmd }     = require('../commandReplies');
+const { addCmd }     = require('../../luka/handlers/loader');
 const axios          = require('axios');
 const config         = require('../../luka/config/settings');
 const { pickRandom } = require('../../luka/utils/gmdFunctions');
@@ -465,7 +465,6 @@ addCmd({
     usage: 'tod truth  |  tod dare',
     category: 'games',
     handler: async (ctx) => {
-        await ctx.react('✨');
         const choice = ctx.args[0]?.toLowerCase();
         if (!choice || !['truth', 'dare'].includes(choice)) {
             return ctx.reply(

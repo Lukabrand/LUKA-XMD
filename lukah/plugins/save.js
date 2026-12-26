@@ -1,7 +1,7 @@
 
 'use strict';
 
-const { addCmd } = require('../commandReplies');
+const { addCmd } = require('../../luka/handlers/loader');
 const config = require('../../luka/config/settings');
 const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 

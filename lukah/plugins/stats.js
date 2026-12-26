@@ -1,5 +1,5 @@
 'use strict';
-const { addCmd }                                      = require('../commandReplies');
+const { addCmd }                                      = require('../../luka/handlers/loader');
 const { getTopCmds, getCmdStat, getTotalUses,
         resetCmdStats }                               = require('../../luka/db/database');
 const config                                          = require('../../luka/config/settings');
@@ -26,7 +26,6 @@ addCmd({
     usage:    '.topcmds [number]',
     category: 'stats',
     handler:  async (ctx) => {
-        await ctx.react('🦾');
         const limit  = Math.min(parseInt(ctx.args[0]) || 10, 25);
         const rows   = getTopCmds(limit);
         const total  = getTotalUses();
@@ -59,7 +58,6 @@ addCmd({
     usage:    '.cmdstats <command>',
     category: 'stats',
     handler:  async (ctx) => {
-        await ctx.react('⚡');
         const target = (ctx.args[0] || '').replace(/^[.\/!]/, '').toLowerCase();
         if (!target) return ctx.reply(`❓ Usage: *${config.BOT_PREFIX}cmdstats <command>*`);
 
@@ -93,7 +91,6 @@ addCmd({
     category:  'stats',
     ownerOnly: true,
     handler:   async (ctx) => {
-        await ctx.react('🔥');
         resetCmdStats();
         await ctx.reply('✅ All command stats have been reset.');
     },

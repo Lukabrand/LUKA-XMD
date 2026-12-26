@@ -1,5 +1,5 @@
 'use strict';
-const { addCmd } = require('../commandReplies');
+const { addCmd } = require('../../luka/handlers/loader');
 const config = require('../../luka/config/settings');
 const fs = require('fs');
 const path = require('path');
@@ -116,7 +116,6 @@ addCmd({
 addCmd({
     name: 'vcf', aliases: ['contact'], desc: 'Create a contact card', category: 'tools',
     handler: async (ctx) => {
-        await ctx.react('🔥');
         const parts = getInput(ctx).split('|').map(value => value.trim());
         if (parts.length < 2 || !parts[0] || !parts[1]) return replyText(ctx, `Usage: ${ctx.prefix || '.'}vcf Name|PhoneNumber\nExample: ${ctx.prefix || '.'}vcf Luka|255712345678`);
         const name = parts[0].replace(/[\r\n]/g, ' ');
@@ -154,7 +153,6 @@ addCmd({
 addCmd({
     name: 'banlist', aliases: ['blocked'], desc: 'Show blocked WhatsApp users', category: 'owner', ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('💚');
         try {
             const list = await ctx.sock.fetchBlocklist();
             if (!Array.isArray(list) || !list.length) return replyText(ctx, 'Your block list is empty.');
@@ -186,7 +184,6 @@ addCmd({
 addCmd({
     name: 'tourl', aliases: ['upload'], desc: 'Upload quoted media and return a URL', category: 'media',
     handler: async (ctx) => {
-        await ctx.react('🚀');
         if (!getQuotedType(ctx)) return replyText(ctx, `Reply to an image, video, or document with ${ctx.prefix || '.'}tourl`);
         return replyText(ctx, 'No media upload provider is configured. Connect a file-hosting API to enable this command.');
     }
@@ -195,7 +192,6 @@ addCmd({
 addCmd({
     name: 'remini', aliases: ['enhance'], desc: 'Enhance an image', category: 'media',
     handler: async (ctx) => {
-        await ctx.react('🎯');
         if (getQuotedType(ctx) !== 'image') return replyText(ctx, `Reply to an image with ${ctx.prefix || '.'}remini`);
         return replyText(ctx, 'Image enhancement API is not configured yet.');
     }
@@ -204,7 +200,6 @@ addCmd({
 addCmd({
     name: 'take', aliases: ['steal','rename'], desc: 'Rename a sticker pack', category: 'media',
     handler: async (ctx) => {
-        await ctx.react('✨');
         if (getQuotedType(ctx) !== 'sticker') return replyText(ctx, `Reply to a sticker with ${ctx.prefix || '.'}take PackName`);
         const packName = getInput(ctx);
         if (!packName) return replyText(ctx, `Usage: ${ctx.prefix || '.'}take PackName`);
@@ -215,7 +210,6 @@ addCmd({
 addCmd({
     name: 'toimg', aliases: ['toimage'], desc: 'Convert a sticker into an image', category: 'media',
     handler: async (ctx) => {
-        await ctx.react('🤖');
         if (getQuotedType(ctx) !== 'sticker') return replyText(ctx, `Reply to a static sticker with ${ctx.prefix || '.'}toimg`);
         return replyText(ctx, 'Sticker-to-image conversion is not configured yet.');
     }

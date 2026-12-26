@@ -1,6 +1,6 @@
 'use strict';
 
-const { addCmd } = require('../commandReplies');
+const { addCmd } = require('../../luka/handlers/loader');
 const { cleanJid } = require('../../luka/utils/helpers');
 
 // Resolve target JID from quoted reply, mention, or phone-number arg
@@ -23,7 +23,6 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('🔍');
         const txt = (ctx.args || []).join(' ').trim();
         if (!txt) return ctx.reply('📝 Usage: `.setstatus <text>`');
         try {
@@ -44,7 +43,6 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('🧩');
         const v = (ctx.args[0] || '').toLowerCase();
         const valid = ['available', 'unavailable', 'composing', 'recording', 'paused'];
         if (!valid.includes(v)) return ctx.reply(`❌ Use one of: ${valid.join(', ')}`);
@@ -66,7 +64,6 @@ addCmd({
     ownerOnly: true,
 
     handler: async (ctx) => {
-        await ctx.react('🌈');
         try {
             const target = ctx.from;
 
@@ -92,7 +89,6 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('❤️');
         const target = resolveTarget(ctx);
         if (!target) return ctx.reply('❌ Mention a user or pass a phone number.');
         try {
@@ -112,7 +108,6 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('🙌');
         try {
             const list = await ctx.sock.fetchBlocklist();
             if (!list?.length) return ctx.reply('✅ No users blocked.');
@@ -142,7 +137,6 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('💯');
         const what = (ctx.args[0] || '').toLowerCase();
         const val  = (ctx.args[1] || '').toLowerCase();
 
@@ -174,7 +168,6 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('🎬');
         try {
             const me = ctx.sock.user;
             let about = '';
@@ -211,7 +204,6 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('🔊');
         try {
             await ctx.sock.chatModify({ archive: true, lastMessages: [{ key: ctx.m.key, messageTimestamp: ctx.m.messageTimestamp }] }, ctx.from);
             await ctx.reply('📦 Chat archived.');
@@ -224,7 +216,6 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('🦾');
         try {
             await ctx.sock.chatModify({ archive: false, lastMessages: [{ key: ctx.m.key, messageTimestamp: ctx.m.messageTimestamp }] }, ctx.from);
             await ctx.reply('📂 Chat unarchived.');
@@ -240,7 +231,6 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('⚡');
         try {
             await ctx.sock.chatModify({ pin: true }, ctx.from);
             await ctx.reply('📌 Chat pinned.');
@@ -254,7 +244,6 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('🔥');
         try {
             await ctx.sock.chatModify({ pin: false }, ctx.from);
             await ctx.reply('📍 Chat unpinned.');
@@ -269,7 +258,6 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('💚');
         try {
             await ctx.sock.chatModify({ markRead: true, lastMessages: [{ key: ctx.m.key, messageTimestamp: ctx.m.messageTimestamp }] }, ctx.from);
             await ctx.reply('👁️ Chat marked read.');
@@ -282,7 +270,6 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('🚀');
         try {
             await ctx.sock.chatModify({ markRead: false, lastMessages: [{ key: ctx.m.key, messageTimestamp: ctx.m.messageTimestamp }] }, ctx.from);
             await ctx.reply('🔵 Chat marked unread.');
@@ -300,7 +287,6 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('🎯');
         const v = (ctx.args[0] || '').toLowerCase();
         if (!(v in TIMERS)) return ctx.reply('⏳ Use one of: `off`, `24h`, `7d`, `90d`.');
         try {
