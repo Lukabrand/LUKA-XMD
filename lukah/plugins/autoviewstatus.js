@@ -220,6 +220,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('📥');
         try {
             const { args, reply, isOwner } = ctx;
             const prefix = config.BOT_PREFIX;

@@ -86,6 +86,7 @@ addCmd({
     desc: 'Restrict group messages to admins',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('🎯');
         if (!await groupOnly(ctx) || !await adminOnly(ctx) || !await botAdmin(ctx)) return;
         try {
             await ctx.sock.groupSettingUpdate(ctx.from, 'announcement');
@@ -102,6 +103,7 @@ addCmd({
     desc: 'Allow all members to send messages',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('✨');
         if (!await groupOnly(ctx) || !await adminOnly(ctx) || !await botAdmin(ctx)) return;
         try {
             await ctx.sock.groupSettingUpdate(ctx.from, 'not_announcement');
@@ -143,6 +145,7 @@ addCmd({
     desc: 'Add a member using their phone number',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('🤖');
         if (!await groupOnly(ctx) || !await adminOnly(ctx) || !await botAdmin(ctx)) return;
         const number = ctx.args[0]?.replace(/\D/g, '');
         if (!number) return ctx.reply('Usage: .add 255712345678');
@@ -165,6 +168,7 @@ addCmd({
     desc: 'Get the group invite link',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('🎵');
         if (!await groupOnly(ctx) || !await adminOnly(ctx) || !await botAdmin(ctx)) return;
         try {
             const code = await ctx.sock.groupInviteCode(ctx.from);
@@ -181,6 +185,7 @@ addCmd({
     desc: 'Create a new WhatsApp group',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('📥');
         const name = ctx.args.join(' ').trim();
         if (!name) return ctx.reply('Usage: .newgroup Group Name');
         try {
@@ -198,6 +203,7 @@ addCmd({
     desc: 'Approve a join request',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('🛡️');
         if (!await groupOnly(ctx) || !await adminOnly(ctx) || !await botAdmin(ctx)) return;
         const target = getTarget(ctx);
         if (!target) return ctx.reply('Usage: .accept 255712345678');
@@ -216,6 +222,7 @@ addCmd({
     desc: 'Reject a join request',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('👑');
         if (!await groupOnly(ctx) || !await adminOnly(ctx) || !await botAdmin(ctx)) return;
         const target = getTarget(ctx);
         if (!target) return ctx.reply('Usage: .reject 255712345678');
@@ -234,6 +241,7 @@ addCmd({
     desc: 'Approve all pending join requests',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('🌟');
         if (!await groupOnly(ctx) || !await adminOnly(ctx) || !await botAdmin(ctx)) return;
         try {
             const requests = await ctx.sock.groupRequestParticipantsList(ctx.from);
@@ -253,6 +261,7 @@ addCmd({
     desc: 'Reject all pending join requests',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('💎');
         if (!await groupOnly(ctx) || !await adminOnly(ctx) || !await botAdmin(ctx)) return;
         try {
             const requests = await ctx.sock.groupRequestParticipantsList(ctx.from);
@@ -272,6 +281,7 @@ addCmd({
     desc: 'List group members',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('🎮');
         if (!await groupOnly(ctx)) return;
         try {
             await sendTags(ctx, '🟢 *GROUP MEMBERS*', await getMembers(ctx));
@@ -287,6 +297,7 @@ addCmd({
     desc: 'Reset the group invite link',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('📸');
         if (!await groupOnly(ctx) || !await adminOnly(ctx) || !await botAdmin(ctx)) return;
         try {
             await ctx.sock.groupRevokeInvite(ctx.from);
@@ -306,6 +317,7 @@ addCmd({
     category: 'group',
     ownerOnly: true,
     handler: async ctx => {
+        await ctx.react('🔍');
         if (!await groupOnly(ctx)) return;
         try {
             await ctx.reply('👋 Goodbye, everyone!');
@@ -323,6 +335,7 @@ addCmd({
     desc: 'List pending join requests',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('🧩');
         if (!await groupOnly(ctx) || !await adminOnly(ctx) || !await botAdmin(ctx)) return;
         try {
             const requests = await ctx.sock.groupRequestParticipantsList(ctx.from);
@@ -342,6 +355,7 @@ addCmd({
     desc: 'Show group information',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('🌈');
         if (!await groupOnly(ctx)) return;
         try {
             const m = await ctx.sock.groupMetadata(ctx.from);
@@ -367,6 +381,7 @@ addCmd({
     desc: 'Change the group name',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('❤️');
         if (!await groupOnly(ctx) || !await adminOnly(ctx) || !await botAdmin(ctx)) return;
         const name = ctx.args.join(' ').trim();
         if (!name) return ctx.reply('Usage: .groupname New Name');
@@ -386,6 +401,7 @@ addCmd({
     desc: 'Mention all group members',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('🙌');
         if (!await groupOnly(ctx) || !await adminOnly(ctx)) return;
         const members = await getMembers(ctx);
         const message = ctx.args.join(' ') || 'Attention everyone!';
@@ -406,6 +422,7 @@ addCmd({
     desc: 'Tag every member with a message',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('💯');
         if (!await groupOnly(ctx) || !await adminOnly(ctx)) return;
         const members = await getMembers(ctx);
         const mentions = members.map(m => m.id);
@@ -425,6 +442,7 @@ addCmd({
     desc: 'Mention all members without displaying their tags',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('🎬');
         if (!await groupOnly(ctx) || !await adminOnly(ctx)) return;
         const members = await getMembers(ctx);
         const mentions = members.map(m => m.id);
@@ -443,6 +461,7 @@ addCmd({
     desc: 'Toggle protection against mass mentions',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('🔊');
         if (!await groupOnly(ctx) || !await adminOnly(ctx)) return;
         const mode = (ctx.args[0] || '').toLowerCase();
         if (!['on', 'off'].includes(mode)) {
@@ -474,6 +493,7 @@ addCmd({
     desc: 'Mention all group admins',
     category: 'group',
     handler: async ctx => {
+        await ctx.react('🦾');
         if (!await groupOnly(ctx)) return;
         const members = await getMembers(ctx);
         const admins = members.filter(m => m.admin);

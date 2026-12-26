@@ -106,6 +106,7 @@ addCmd({
     category: 'general',
 
     handler: async (ctx) => {
+        await ctx.react('📸');
         const allCmds = getAllCmds();
         const p = config.BOT_PREFIX || '.';
         const arg = ctx.args?.[0]?.toLowerCase();
@@ -222,6 +223,7 @@ addCmd({
     category: 'general',
 
     handler: async (ctx) => {
+        await ctx.react('🔍');
         const startTime = process.hrtime();
 
         // Simulate a short delay like the original ping implementation
@@ -283,6 +285,7 @@ addCmd({
     desc: 'Show detailed bot information',
     category: 'general',
     handler: async (ctx) => {
+        await ctx.react('🧩');
         const mem    = process.memoryUsage();
         const uptime = runtime(process.uptime() * 1000);
         const memPct = Math.round((mem.heapUsed / mem.heapTotal) * 10);
@@ -305,7 +308,7 @@ addCmd({
                     `📅 *Date:*     ${now('DD MMM YYYY')}\n` +
                     `🕐 *Time:*     ${now('hh:mm A')}\n\n` +
                     `*🔒 LICENCE*\n${expiryLine()}\n\n` +
-                    `◈ ${config.CHANNEL_NAME}`,
+                    ``,
                 contextInfo: channelCtx(),
             },
             { quoted: ctx.m }
@@ -322,6 +325,7 @@ addCmd({
     desc: 'Confirm the bot is running',
     category: 'general',
     handler: async (ctx) => {
+        await ctx.react('🌈');
         const mem     = process.memoryUsage();
         const uptime  = runtime(process.uptime() * 1000);
         const memPct  = Math.round((mem.heapUsed / mem.heapTotal) * 10);
@@ -345,7 +349,7 @@ addCmd({
             `👑 *Owner:*   ${config.OWNER_NAME}\n` +
             `⚙️ *Prefix:*  ${config.BOT_PREFIX}\n` +
             `🌍 *Mode:*    ${config.MODE}\n\n` +
-            `◈ ${config.CHANNEL_NAME}`;
+            ``;
 
         try {
             await ctx.sock.sendMessage(
@@ -381,6 +385,7 @@ addCmd({
     desc: 'Show bot uptime and system stats',
     category: 'general',
     handler: async (ctx) => {
+        await ctx.react('❤️');
         const mem     = process.memoryUsage();
         const uptime  = runtime(process.uptime() * 1000);
         const memPct  = Math.round((mem.heapUsed / mem.heapTotal) * 100);
@@ -405,7 +410,7 @@ addCmd({
                     `📅 *Date:*     ${now('DD MMM YYYY')}\n` +
                     `🕐 *Time:*     ${now('hh:mm:ss A')}\n\n` +
                     `*🔒 Licence:*\n${expiryLine()}\n\n` +
-                    `◈ ${config.CHANNEL_NAME}`,
+                    ``,
                 contextInfo: channelCtx(),
             },
             { quoted: ctx.m }
@@ -422,6 +427,7 @@ addCmd({
     desc: 'Show your personal info card',
     category: 'general',
     handler: async (ctx) => {
+        await ctx.react('🙌');
         const number = numFromJid(ctx.sender);
         let ppUrl = null;
         try { ppUrl = await ctx.sock.profilePictureUrl(ctx.sender, 'image'); } catch {}
@@ -436,7 +442,7 @@ addCmd({
             `💬 *Group:*   ${ctx.isGroup ? (ctx.groupName || 'Yes') : 'Private Chat'}\n` +
             `🖼️ *Photo:*   ${ppUrl ? '✅ Has profile pic' : '❌ No profile pic'}\n` +
             `🕐 *Time:*    ${now('hh:mm A')}\n\n` +
-            `◈ ${config.CHANNEL_NAME}`;
+            ``;
 
         if (ppUrl) {
             await ctx.sock.sendMessage(ctx.from, { image: { url: ppUrl }, caption: msg, contextInfo: channelCtx() }, { quoted: ctx.m });
@@ -455,9 +461,10 @@ addCmd({
     desc: 'Check bot licence expiry in detail',
     category: 'general',
     handler: async (ctx) => {
+        await ctx.react('💯');
         try {
             const raw = process.env.EXPIRY_DATE;
-            if (!raw?.trim()) return ctx.reply(`*🔒 LICENCE STATUS*\n${config.BOT_NAME}\n\n✅ *No expiry configured.*\nThis bot runs indefinitely.\n\n◈ ${config.CHANNEL_NAME}`);
+            if (!raw?.trim()) return ctx.reply(`*🔒 LICENCE STATUS*\n${config.BOT_NAME}\n\n✅ *No expiry configured.*\nThis bot runs indefinitely.`);
             const exp    = parseExpiryDate(raw);
             if (!exp) return ctx.reply('✅ No expiry date set.');
             const days   = daysUntil(exp);
@@ -485,7 +492,7 @@ addCmd({
                     : days <= 7
                         ? `⚠️ Renew before expiry!\n📞 Contact: wa.me/254105521300\n`
                         : `✅ Licence is valid.\n`) +
-                `\n◈ ${config.CHANNEL_NAME}`;
+                ``;
 
             await ctx.sock.sendMessage(ctx.from, { text, contextInfo: channelCtx() }, { quoted: ctx.m });
         } catch { await ctx.reply('❌ Error reading expiry status.'); }
@@ -513,7 +520,7 @@ async function sendCategoryDetail(ctx, cat, allCmds) {
         out += `\n`;
     });
     out += `${DIV}\n`;
-    out += `◈ ${config.CHANNEL_NAME}`;
+    out += ``;
 
     return sendButtons(ctx.sock, ctx.from, {
         title:  `${cat.icon} ${cat.label}`,
@@ -554,6 +561,7 @@ addCmd({
     category: 'general',
 
     handler: async (ctx) => {
+        await ctx.react('🎬');
         const allCmds = getAllCmds();
         const p = config.BOT_PREFIX || '.';
         const arg = ctx.args[0]?.toLowerCase();

@@ -465,6 +465,7 @@ addCmd({
     usage: 'tod truth  |  tod dare',
     category: 'games',
     handler: async (ctx) => {
+        await ctx.react('✨');
         const choice = ctx.args[0]?.toLowerCase();
         if (!choice || !['truth', 'dare'].includes(choice)) {
             return ctx.reply(

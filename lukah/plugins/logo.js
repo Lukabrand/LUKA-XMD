@@ -165,6 +165,7 @@ addCmd({
     category: "tools",
 
     handler: async (ctx) => {
+        await ctx.react('📸');
         const { args, reply } = ctx;
 
         if (!args || args.length < 2) {

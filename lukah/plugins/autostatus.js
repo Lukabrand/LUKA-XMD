@@ -29,6 +29,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('⚡');
         const arg1 = ctx.args[0]?.toLowerCase();
         const arg2 = ctx.args[1]?.toLowerCase();
 
@@ -58,7 +59,7 @@ addCmd({
                                 `Valid options\n` +
                                 `  view   on|off\n` +
                                 `  react  on|off\n\n` +
-                                `◈ ${config.CHANNEL_NAME}`,
+                                ``,
                             contextInfo: channelCtx(),
                         },
                         { quoted: ctx.m }
@@ -71,7 +72,7 @@ addCmd({
                     text:
                         `*AUTOSTATUS UPDATED*\n${config.BOT_NAME}\n\n` +
                         `${changed}\n\n` +
-                        `◈ ${config.CHANNEL_NAME}`,
+                        ``,
                     contextInfo: channelCtx(),
                 },
                 { quoted: ctx.m }
@@ -108,7 +109,7 @@ addCmd({
                     `*TOGGLE COMMANDS*\n` +
                     `  ${config.BOT_PREFIX}autoviewstatus on|off\n` +
                     `  ${config.BOT_PREFIX}autoreactstatus on|off\n\n` +
-                    `◈ ${config.CHANNEL_NAME}`,
+                    ``,
                 contextInfo: channelCtx(),
             },
             { quoted: ctx.m }

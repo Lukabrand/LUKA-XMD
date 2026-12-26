@@ -26,6 +26,7 @@ addCmd({
     usage:    '.topcmds [number]',
     category: 'stats',
     handler:  async (ctx) => {
+        await ctx.react('🦾');
         const limit  = Math.min(parseInt(ctx.args[0]) || 10, 25);
         const rows   = getTopCmds(limit);
         const total  = getTotalUses();
@@ -58,6 +59,7 @@ addCmd({
     usage:    '.cmdstats <command>',
     category: 'stats',
     handler:  async (ctx) => {
+        await ctx.react('⚡');
         const target = (ctx.args[0] || '').replace(/^[.\/!]/, '').toLowerCase();
         if (!target) return ctx.reply(`❓ Usage: *${config.BOT_PREFIX}cmdstats <command>*`);
 
@@ -91,6 +93,7 @@ addCmd({
     category:  'stats',
     ownerOnly: true,
     handler:   async (ctx) => {
+        await ctx.react('🔥');
         resetCmdStats();
         await ctx.reply('✅ All command stats have been reset.');
     },

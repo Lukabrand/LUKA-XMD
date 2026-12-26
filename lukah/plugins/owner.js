@@ -161,6 +161,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🎵');
         const target = ctx.args[0]
             ? numberToJid(ctx.args[0])
             : ctx.quoted
@@ -192,6 +193,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('📥');
         const target = ctx.args[0]
             ? numberToJid(ctx.args[0])
             : ctx.quoted
@@ -220,6 +222,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🛡️');
         const list = getSudoList() || [];
         if (!list.length) return ctx.reply('📭 No sudo users have been added yet.');
 
@@ -242,6 +245,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('👑');
         const mode = ctx.args[0]?.toLowerCase();
         const valid = ['public', 'private', 'groups', 'dm'];
 
@@ -265,6 +269,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🌟');
         const prefix = ctx.args[0];
         if (!prefix) return ctx.reply('❌ Provide a new prefix.\n\nExample: .setprefix !');
 
@@ -284,6 +289,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('💎');
         const name = ctx.text?.trim();
         if (!name) return ctx.reply('❌ Provide a new bot name.');
 
@@ -304,6 +310,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🎮');
         if (!ctx.text) return ctx.reply('❌ Provide a message to broadcast.');
 
         const groups = await ctx.sock.groupFetchAllParticipating().catch(() => ({}));
@@ -345,6 +352,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('📸');
         await ctx.reply(`♻️ Restarting *${safeConfig('BOT_NAME', 'LUKA-XMD')}*...`);
         setTimeout(() => process.exit(0), 2000);
     },
@@ -361,6 +369,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🔍');
         await ctx.reply(`🛑 *${safeConfig('BOT_NAME', 'LUKA-XMD')}* is shutting down. Goodbye!`);
         setTimeout(() => process.exit(1), 2000);
     },
@@ -377,6 +386,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🧩');
         await ctx.reply(getStatusReport());
     },
 });
@@ -691,7 +701,7 @@ addCmd({
             `📞 Number: +${safeConfig('OWNER_NUMBER')}\n` +
             `💬 WhatsApp: wa.me/${safeConfig('OWNER_NUMBER')}\n\n` +
             `✦ ───────────── ✦\n\n` +
-            `📡 *OFFICIAL CHANNEL*\n${safeConfig('CHANNEL_URL')}\n\n` +
+            `` +
             `✦ ───────────── ✦\n\n` +
             `🌐 *GITHUB REPOSITORY*\n` +
             `github.com/Lukabrand/LUKA-XMD\n\n` +
@@ -754,6 +764,7 @@ addCmd({
     groupOnly: true,
     adminOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🌈');
         const newVal = !groupSetting(ctx, 'antimention');
         setGroupSetting(ctx.from, 'antimention', newVal);
 
@@ -799,6 +810,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('❤️');
         const newVal = getSetting('ANTIVIEWONCE', 'false') !== 'true';
         setSetting('ANTIVIEWONCE', String(newVal));
         await ctx.reply(newVal ? '👁️ Anti-ViewOnce: ON' : '👁️ Anti-ViewOnce: OFF');
@@ -817,6 +829,7 @@ addCmd({
     groupOnly: true,
     adminOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🙌');
         const newVal = !groupSetting(ctx, 'antisticker');
         setGroupSetting(ctx.from, 'antisticker', newVal);
 
@@ -857,6 +870,7 @@ addCmd({
     groupOnly: true,
     adminOnly: true,
     handler: async (ctx) => {
+        await ctx.react('💯');
         if (!ctx.isBotAdmin) return ctx.reply('❌ I need to be an admin to remove members.');
 
         const newVal = !groupSetting(ctx, 'antiforeign');
@@ -880,6 +894,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🎬');
         const current = getSetting('FREEZE_LAST_SEEN', 'false') === 'true';
         const newVal = !current;
         setSetting('FREEZE_LAST_SEEN', String(newVal));
@@ -913,6 +928,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🔊');
         const current = getSetting('GHOST_MODE', 'false') === 'true';
         const newVal = !current;
         setSetting('GHOST_MODE', String(newVal));
@@ -955,6 +971,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🦾');
         const q = String(ctx.args?.join(' ') || '').trim().toLowerCase();
         const valid = ['inchat', 'indm', 'false'];
         const value = q === 'off' ? 'false' : q;
@@ -998,6 +1015,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('⚡');
         const q = String(ctx.args?.join(' ') || '').trim().toLowerCase();
         const valid = ['on', 'off', 'indm', 'inchat'];
 
@@ -1036,6 +1054,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🔥');
         try {
             const enabled = getAntiDeleteStatus();
             await ctx.reply(
@@ -1063,6 +1082,7 @@ addCmd({
     groupOnly: true,
     adminOnly: true,
     handler: async (ctx) => {
+        await ctx.react('💚');
         const newVal = !groupSetting(ctx, 'antiedit');
         setGroupSetting(ctx.from, 'antiedit', newVal);
 
@@ -1073,7 +1093,7 @@ addCmd({
                 (newVal
                     ? 'Anti-edit setting enabled. Edited-message detection also requires a working message-update handler.'
                     : 'Anti-edit setting disabled.') +
-                `\n\n◈ ${safeConfig('CHANNEL_NAME', safeConfig('CHANNEL_URL'))}`,
+                ``,
             contextInfo: channelCtx(),
         }, { quoted: ctx.m });
     },
@@ -1090,6 +1110,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🚀');
         try {
             const jid =
                 ctx.quoted?.sender ||
@@ -1121,6 +1142,7 @@ addCmd({
     ownerOnly: true,
     groupOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🎯');
         try {
             const url = await ctx.sock.profilePictureUrl(ctx.from, 'image');
             await ctx.send({ image: { url }, caption: 'Group Profile Picture' });
@@ -1141,6 +1163,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('✨');
         const value = (ctx.args?.[0] || '').toLowerCase();
         const times = { off: 0, '24h': 86400, '7d': 604800, '90d': 7776000 };
 
@@ -1170,6 +1193,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🤖');
         try {
             const quoted = ctx.quoted;
             if (!quoted) return ctx.reply('Reply to a message to delete it.');
@@ -1204,6 +1228,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🎵');
         try {
             const groups = await ctx.sock.groupFetchAllParticipating();
             const list = Object.entries(groups).map(([jid, group], index) =>
@@ -1228,6 +1253,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('📥');
         const target = ctx.args?.[0];
         const quoted = ctx.quoted;
 
@@ -1262,6 +1288,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🛡️');
         const text = ctx.args?.join(' ').trim();
         if (!text) return ctx.reply('Usage: .tostatus Your status text');
 
@@ -1285,6 +1312,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('👑');
         const link = ctx.args?.[0];
         const code = link?.match(/chat\.whatsapp\.com\/([0-9A-Za-z]+)/i)?.[1];
 
@@ -1310,6 +1338,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🌟');
         return ctx.reply(`📌 Chat JID: ${ctx.from || ctx.m?.key?.remoteJid || 'Unknown'}`);
     },
 });
@@ -1326,6 +1355,7 @@ addCmd({
     ownerOnly: true,
     groupOnly: true,
     handler: async (ctx) => {
+        await ctx.react('💎');
         try {
             const meta = ctx.groupMeta || await ctx.sock.groupMetadata(ctx.from);
             return ctx.reply(
@@ -1350,6 +1380,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🎮');
         const sender = ctx.sender || ctx.m?.sender || '';
         const chat = ctx.from || '';
 

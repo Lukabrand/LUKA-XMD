@@ -30,6 +30,7 @@ function ownerToggle({ name, aliases = [], desc, configKey, onMsg, offMsg }) {
     addCmd({
         name, aliases, desc, category: 'owner', ownerOnly: true,
         handler: async (ctx) => {
+            await ctx.react('💚');
             const arg = ctx.args[0]?.toLowerCase();
             const current = String(config[configKey]).toLowerCase() === 'true';
             const newVal = arg === 'on' ? true : arg === 'off' ? false : !current;
@@ -45,6 +46,7 @@ function addOwnerBoolCommand({ name, aliases = [], key, description, extraNote =
     addCmd({
         name, aliases, desc: description, category: 'owner', ownerOnly: true,
         handler: async (ctx) => {
+            await ctx.react('🚀');
             const value = parseBooleanInput(ctx.text);
 
             if (!value) {
@@ -101,6 +103,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🎯');
         const value = parseBooleanInput(ctx.text);
 
         if (!value) {
@@ -143,6 +146,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('✨');
         const value = parseBooleanInput(ctx.text);
 
         if (!value) {
@@ -182,6 +186,7 @@ addCmd({
     groupOnly: true,
     adminOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🤖');
         if (!ctx.isBotAdmin) {
             return ctx.sock.sendMessage(
                 ctx.from,
@@ -249,6 +254,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🎵');
         const num = parseInt(ctx.args[0]);
 
         if (!num || num < 1 || num > 20) {
@@ -269,6 +275,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('📥');
         const tz = ctx.args[0];
 
         if (!tz) {
@@ -301,6 +308,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🛡️');
         try {
             const botName = config.BOT_NAME || 'LUKA-XMD';
             const allSettings = [
@@ -381,6 +389,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('👑');
         const current = String(getSetting('GHOST_MODE', 'false')) === 'true';
         const newVal = !current;
 
@@ -408,6 +417,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🌟');
         const current = String(getSetting('FREEZE_LAST_SEEN', 'false')) === 'true';
         const newVal = !current;
 
@@ -435,6 +445,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('💎');
         const current = String(getSetting('STATUS_REPLY', 'false')) === 'true';
         const newVal = !current;
 
@@ -456,6 +467,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🎮');
         const msg = ctx.text?.trim();
 
         if (!msg) {
@@ -477,6 +489,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('📸');
         const raw = ctx.text?.trim();
 
         if (!raw) {
@@ -510,6 +523,7 @@ addCmd({
     groupOnly: true,
     adminOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🔍');
         const warns = getAllWarnings(ctx.from);
 
         if (!warns || !warns.length) {
@@ -546,6 +560,7 @@ addCmd({
     groupOnly: true,
     adminOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🧩');
         const target =
             ctx.quoted?.sender ||
             ctx.m?.mentioned?.[0] ||
@@ -574,6 +589,7 @@ addCmd({
     groupOnly: true,
     adminOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🌈');
         if (!ctx.isBotAdmin) {
             return ctx.reply('❌ I need to be an admin to delete messages.');
         }
@@ -598,6 +614,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('❤️');
         const num = ctx.text?.replace(/\D/g, '');
         if (!num || num.length < 7) return ctx.reply('❌ Provide a valid number.\n\nExample: .setowner 255712345678');
         await setSetting('OWNER_NUMBER', num);
@@ -614,6 +631,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🙌');
         const name = ctx.text?.trim();
 
         if (!name) {
@@ -635,6 +653,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('💯');
         const value = ctx.text?.trim();
 
         if (!value) {
@@ -679,6 +698,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🎬');
         const value = ctx.text?.trim();
 
         if (!value) return ctx.reply('❌ Please provide reply text!');
@@ -708,6 +728,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🔊');
         const input = (ctx.text || '').toLowerCase().trim();
         const validModes = ['on', 'all', 'dm', 'groups', 'commands', 'off'];
 
@@ -757,6 +778,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🦾');
         const value = ctx.text?.trim() || '';
 
         try {
@@ -793,6 +815,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('⚡');
         const input = (ctx.text || '').toLowerCase().trim();
         const validModes = ['on', 'all', 'dm', 'groups', 'commands', 'off'];
 
@@ -834,6 +857,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🔥');
         const value = ctx.text?.trim();
         if (!value) return ctx.reply('❌ Please provide a YouTube link!');
 
@@ -862,6 +886,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('💚');
         const value = ctx.text?.trim();
         if (!value) return ctx.reply('❌ Please provide a newsletter JID!');
 
@@ -884,6 +909,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🚀');
         const value = ctx.text?.trim();
         if (!value) return ctx.reply('❌ Please provide a group JID or invite code!');
 
@@ -906,6 +932,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🎯');
         const value = ctx.text?.trim();
         if (!value) return ctx.reply('❌ Please provide a newsletter URL!');
 
@@ -928,6 +955,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('✨');
         const value = ctx.text?.trim();
         if (!value) return ctx.reply('❌ Please provide a pack name!');
 
@@ -950,6 +978,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🤖');
         const value = ctx.text?.trim();
         if (!value) return ctx.reply('❌ Please provide a pack author!');
 
@@ -972,6 +1001,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🎵');
         const key = ctx.args[0]?.toUpperCase().trim();
 
         if (!key) {
@@ -996,6 +1026,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('📥');
         const key = ctx.args[0]?.toUpperCase().trim();
         const value = ctx.args.slice(1).join(' ').trim();
 
@@ -1028,6 +1059,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🛡️');
         const key = ctx.args[0]?.toUpperCase().trim();
         if (!key) return ctx.reply('❌ Please provide a setting key to reset!');
 
@@ -1055,6 +1087,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('👑');
         try {
             if (typeof resetAllSettings !== 'function') {
                 return ctx.reply('❌ resetAllSettings() is not exported by your database module.');
@@ -1096,6 +1129,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🌟');
         try {
             if (typeof getSudoNumbers !== 'function' || typeof clearAllSudo !== 'function') {
                 return ctx.reply('❌ getSudoNumbers() or clearAllSudo() is missing from database module.');
@@ -1133,6 +1167,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('💎');
         const value = ctx.text?.trim();
 
         if (!value || value.length > 5) {
@@ -1159,6 +1194,7 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
+        await ctx.react('🎮');
         const confirm = ctx.args[0]?.toLowerCase();
 
         if (confirm !== 'confirm') {

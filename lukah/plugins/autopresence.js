@@ -18,6 +18,7 @@ function registerCommand(name, type, key) {
         ownerOnly: true,
 
         async handler(ctx) {
+            await ctx.react('🔊');
             const action = (ctx.args || []).join(' ').trim().toLowerCase();
             const flags = global.autoPresenceFlags;
 
