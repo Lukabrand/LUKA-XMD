@@ -5,8 +5,9 @@
 // ║  Owner control for the Status Manager                          ║
 // ╰═══〘〘━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━〙〙═══╯
 
-const { addCmd }                    = require('../commandReplies');
+const { addCmd }                    = require('../../luka/handlers/loader');
 const { getAutoStatusSettings }     = require('../statusManager');
+const { channelCtx }                = require('../../luka/utils/gmdFunctions2');
 const config                        = require('../../luka/config/settings');
 
 // Initialise global runtime flags if not set
@@ -28,7 +29,6 @@ addCmd({
     category: 'owner',
     ownerOnly: true,
     handler: async (ctx) => {
-        await ctx.react('⚡');
         const arg1 = ctx.args[0]?.toLowerCase();
         const arg2 = ctx.args[1]?.toLowerCase();
 
@@ -59,6 +59,7 @@ addCmd({
                                 `  view   on|off\n` +
                                 `  react  on|off\n\n` +
                                 `◈ ${config.CHANNEL_NAME}`,
+                            contextInfo: channelCtx(),
                         },
                         { quoted: ctx.m }
                     );
@@ -71,6 +72,7 @@ addCmd({
                         `*AUTOSTATUS UPDATED*\n${config.BOT_NAME}\n\n` +
                         `${changed}\n\n` +
                         `◈ ${config.CHANNEL_NAME}`,
+                    contextInfo: channelCtx(),
                 },
                 { quoted: ctx.m }
             );
@@ -107,6 +109,7 @@ addCmd({
                     `  ${config.BOT_PREFIX}autoviewstatus on|off\n` +
                     `  ${config.BOT_PREFIX}autoreactstatus on|off\n\n` +
                     `◈ ${config.CHANNEL_NAME}`,
+                contextInfo: channelCtx(),
             },
             { quoted: ctx.m }
         );

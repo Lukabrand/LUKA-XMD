@@ -2,7 +2,7 @@
 
 const db = require('../../luka/db/database');
 const { getBotName } = require('../botname');
-const { addCmd } = require('../commandReplies');
+const { addCmd } = require('../../luka/handlers/loader');
 const config = require('../../luka/config/settings');
 const { getSetting, setSetting } = require('../../luka/db/database');
 
@@ -682,7 +682,6 @@ category: 'owner',
 ownerOnly: true,
 
 handler: async (ctx) => {
-    await ctx.react('🎵');
     try {
         const { args, reply, isOwner } = ctx;
         const prefix = config.BOT_PREFIX || '.';
