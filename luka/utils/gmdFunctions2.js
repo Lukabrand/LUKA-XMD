@@ -19,26 +19,7 @@ const {
 // ═══════════════════════════════════════════════════════════════
 
 function channelCtx() {
-    return {
-        // Newsletter forwarding chip — shows "Forwarded from <channel>" tag
-        forwardingScore: 999,
-        isForwarded: true,
-        forwardedNewsletterMessageInfo: {
-            newsletterJid:     config.CHANNEL_JID,
-            newsletterName:    config.CHANNEL_NEWSLETTER_NAME,
-            serverMessageId:   Math.floor(Math.random() * 9000) + 1000,
-        },
-        // External ad card — rich preview in DMs
-        externalAdReply: {
-            title:                 config.BOT_NAME,
-            body:                  '⚡ Follow our WhatsApp Channel',
-            mediaType:             1,
-            renderLargerThumbnail: false,
-            showAdAttribution:     true,
-            sourceUrl:             config.CHANNEL_URL,
-            thumbnailUrl:          'https://files.catbox.moe/pj9a34.png',
-        },
-    };
+    return {};
 }
 
 async function sendWithChannel(sock, jid, content, opts = {}) {
@@ -657,7 +638,15 @@ async function sendButtons(sock, jid, opts = {}, msgOpts = {}) {
 
     const bodyText = text || body;
 
-    const normalised = buttons.map((btn) => {
+    // Do not attach channel promotion buttons to command responses.
+    const normalised = buttons.filter((btn) => {
+        let params = {};
+        try { params = JSON.parse(btn.buttonParamsJson || '{}'); } catch {}
+        const label = String(params.display_text || btn.label || btn.text || '');
+        const url = String(params.url || btn.value || '');
+        const channelUrl = String(config.CHANNEL_URL || '').trim();
+        return !(/channel|wa\s*channel/i.test(label) || /(?:whatsapp\.com|wa\.me)\/channel\//i.test(url) || (channelUrl && url === channelUrl));
+    }).map((btn) => {
         if (btn.name !== undefined || btn.id !== undefined) return btn;
         if (btn.type === 'url') {
             return {
