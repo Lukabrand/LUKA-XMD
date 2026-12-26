@@ -651,14 +651,6 @@ addCmd({
                         merchant_url: `https://wa.me/${safeConfig('OWNER_NUMBER')}`,
                     }),
                 },
-                {
-                    name: 'cta_url',
-                    buttonParamsJson: JSON.stringify({
-                        display_text: '📡 Join Channel',
-                        url: safeConfig('CHANNEL_URL'),
-                        merchant_url: safeConfig('CHANNEL_URL'),
-                    }),
-                },
             ],
         }, { quoted: ctx.m }).catch(async () => {
             await ctx.sock.sendMessage(ctx.from, {
@@ -701,7 +693,7 @@ addCmd({
             `📞 Number: +${safeConfig('OWNER_NUMBER')}\n` +
             `💬 WhatsApp: wa.me/${safeConfig('OWNER_NUMBER')}\n\n` +
             `✦ ───────────── ✦\n\n` +
-            `📡 *OFFICIAL CHANNEL*\n${safeConfig('CHANNEL_URL')}\n\n` +
+            `` +
             `✦ ───────────── ✦\n\n` +
             `🌐 *GITHUB REPOSITORY*\n` +
             `github.com/Lukabrand/LUKA-XMD\n\n` +
@@ -721,14 +713,6 @@ addCmd({
                         display_text: '💬 Chat with Owner',
                         url: `https://wa.me/${safeConfig('OWNER_NUMBER')}`,
                         merchant_url: `https://wa.me/${safeConfig('OWNER_NUMBER')}`,
-                    }),
-                },
-                {
-                    name: 'cta_url',
-                    buttonParamsJson: JSON.stringify({
-                        display_text: '📡 Join Channel',
-                        url: safeConfig('CHANNEL_URL'),
-                        merchant_url: safeConfig('CHANNEL_URL'),
                     }),
                 },
                 {
@@ -1093,7 +1077,7 @@ addCmd({
                 (newVal
                     ? 'Anti-edit setting enabled. Edited-message detection also requires a working message-update handler.'
                     : 'Anti-edit setting disabled.') +
-                `\n\n◈ ${safeConfig('CHANNEL_NAME', safeConfig('CHANNEL_URL'))}`,
+                ``,
             contextInfo: channelCtx(),
         }, { quoted: ctx.m });
     },
