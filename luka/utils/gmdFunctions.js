@@ -131,7 +131,7 @@ async function gmdBuffer(msg, type = 'buffer') {
 async function gmdSave(msg, ext = '') {
     const buf = await gmdBuffer(msg);
     if (!buf) return null;
-    const outPath = path.join(TEMP_DIR, `panther_${Date.now()}${ext ? '.' + ext : ''}`);
+    const outPath = path.join(TEMP_DIR, `luka_${Date.now()}${ext ? '.' + ext : ''}`);
     fs.writeFileSync(outPath, buf);
     return outPath;
 }

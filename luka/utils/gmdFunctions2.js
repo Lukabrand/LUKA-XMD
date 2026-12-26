@@ -65,7 +65,7 @@ const LINK_REGEX = /https?:\/\/[^\s]+|chat\.whatsapp\.com\/[^\s]+|wa\.me\/[^\s]+
 //  💬  AUTO REACT
 // ═══════════════════════════════════════════════════════════════
 
-async function PantherAutoReact(emoji, msg, sock) {
+async function LukaAutoReact(emoji, msg, sock) {
     const em = emoji || pickRandom(REACT_EMOJIS);
     await sock.sendMessage(msg.key.remoteJid, {
         react: { text: em, key: msg.key },
@@ -76,7 +76,7 @@ async function PantherAutoReact(emoji, msg, sock) {
 //  🔗  ANTI-LINK
 // ═══════════════════════════════════════════════════════════════
 
-async function PantherAntiLink(sock, msg, getGroupMetadataFn) {
+async function LukaAntiLink(sock, msg, getGroupMetadataFn) {
     try {
         const { from, sender, body, isAdmin, isOwner, fromMe, isGroup } = msg;
         if (!isGroup || isAdmin || isOwner || fromMe) return;
@@ -117,7 +117,7 @@ async function PantherAntiLink(sock, msg, getGroupMetadataFn) {
 //  🤬  ANTI BAD WORD
 // ═══════════════════════════════════════════════════════════════
 
-async function PantherAntiBad(sock, msg, badWords = []) {
+async function LukaAntiBad(sock, msg, badWords = []) {
     try {
         const { from, sender, body, isAdmin, isOwner, fromMe, isGroup } = msg;
         if (!isGroup || isAdmin || isOwner || fromMe) return;
@@ -142,7 +142,7 @@ async function PantherAntiBad(sock, msg, badWords = []) {
 //  📞  ANTI CALL
 // ═══════════════════════════════════════════════════════════════
 
-async function PantherAntiCall(calls, sock) {
+async function LukaAntiCall(calls, sock) {
     try {
         if (!getSetting('ANTI_CALL') || getSetting('ANTI_CALL') !== 'true') return;
         for (const call of (calls || [])) {
@@ -281,7 +281,7 @@ function trimCache(cache, key) {
 
 const antiViewOnceCache = new Set();
 
-async function PantherAntiViewOnce(sock, msg) {
+async function LukaAntiViewOnce(sock, msg) {
     try {
         const from = msg?.key?.remoteJid || '';
         const id = msg?.key?.id || '';
@@ -348,7 +348,7 @@ async function PantherAntiViewOnce(sock, msg) {
 //  🗑️ ANTI-DELETE — PRIVATE CHAT & GROUPS
 // ═══════════════════════════════════════════════════════════════
 
-async function PantherAntiDelete(sock, key) {
+async function LukaAntiDelete(sock, key) {
     try {
         if (!key?.id || !key?.remoteJid) return;
 
@@ -430,7 +430,7 @@ async function PantherAntiDelete(sock, key) {
 //  ✏️  ANTI-EDIT — sends before/after text to owner DM
 // ═══════════════════════════════════════════════════════════════
 
-async function PantherAntiEdit(sock, update) {
+async function LukaAntiEdit(sock, update) {
     try {
         const proto = update?.update?.message?.protocolMessage;
         const edited = proto?.editedMessage;
@@ -488,7 +488,7 @@ setInterval(cleanMessageStore, 60 * 1000).unref?.();
 //  🟢  PRESENCE
 // ═══════════════════════════════════════════════════════════════
 
-async function PantherPresence(sock, from, type = 'composing') {
+async function LukaPresence(sock, from, type = 'composing') {
     try {
         await sock.sendPresenceUpdate(type, from);
         await sleep(1500);
@@ -509,7 +509,7 @@ const BIO_TEMPLATES = [
     () => `💜 LUKA-XMD | ʟᴜᴋᴀʙʀᴀɴᴅ`,
 ];
 
-async function PantherAutoBio(sock) {
+async function LukaAutoBio(sock) {
     try {
         const bio = pickRandom(BIO_TEMPLATES)();
         await sock.updateProfileStatus(bio);
@@ -523,7 +523,7 @@ async function PantherAutoBio(sock) {
 //  📊  AUTO STATUS (view + like)
 // ═══════════════════════════════════════════════════════════════
 
-async function PantherStatusHandler(sock, messages) {
+async function LukaStatusHandler(sock, messages) {
     for (const msg of messages) {
         if (msg.key.remoteJid !== 'status@broadcast') continue;
         try {
@@ -547,7 +547,7 @@ async function PantherStatusHandler(sock, messages) {
 
 const chatHistory = new Map();
 
-async function PantherChatBot(sock, msg, settings) {
+async function LukaChatBot(sock, msg, settings) {
     try {
         const from   = msg?.from;
         const sender = msg?.sender;
@@ -559,10 +559,10 @@ async function PantherChatBot(sock, msg, settings) {
             !body.includes(botNum) &&
             !body.toLowerCase().includes(config.BOT_NAME.toLowerCase())) return;
 
-        await PantherPresence(sock, from, 'composing');
+        await LukaPresence(sock, from, 'composing');
 
         const systemPrompt =
-            `You are ${config.BOT_NAME}, a helpful WhatsApp assistant by GuruTech (+${config.OWNER_NUMBER}). ` +
+            `You are ${config.BOT_NAME}, a helpful WhatsApp assistant by LUKABRAND (+${config.OWNER_NUMBER}). ` +
             `Be friendly, concise and use relevant emojis. Never say you are ChatGPT or any other AI.`;
 
         const response = await axios.get(
@@ -589,7 +589,7 @@ async function PantherChatBot(sock, msg, settings) {
 //  👥  ANTI GROUP MENTION
 // ═══════════════════════════════════════════════════════════════
 
-async function PantherAntiGroupMention(sock, msg) {
+async function LukaAntiGroupMention(sock, msg) {
     try {
         const { from, sender, isGroup, isAdmin, isOwner, fromMe } = msg;
         if (!isGroup || isAdmin || isOwner || fromMe) return;
@@ -736,22 +736,22 @@ module.exports = {
     sendWithChannel,
     REACT_EMOJIS,
     LINK_REGEX,
-    PantherAutoReact,
-    PantherAntiLink,
-    PantherAntiBad,
-    PantherAntiCall,
-    PantherAntiViewOnce,
+    LukaAutoReact,
+    LukaAntiLink,
+    LukaAntiBad,
+    LukaAntiCall,
+    LukaAntiViewOnce,
     storeMessage,
     getStoredMessage,
     cleanMessageStore,
     msgStore,
-    PantherAntiDelete,
-    PantherAntiEdit,
-    PantherPresence,
-    PantherAutoBio,
-    PantherStatusHandler,
-    PantherChatBot,
-    PantherAntiGroupMention,
+    LukaAntiDelete,
+    LukaAntiEdit,
+    LukaPresence,
+    LukaAutoBio,
+    LukaStatusHandler,
+    LukaChatBot,
+    LukaAntiGroupMention,
     sendCopyButton,
     sendButtons,
 };
