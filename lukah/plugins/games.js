@@ -4,6 +4,8 @@ const { addCmd }     = require('../commandReplies');
 const axios          = require('axios');
 const config         = require('../../luka/config/settings');
 const { pickRandom } = require('../../luka/utils/gmdFunctions');
+const { channelCtx } = require('../../luka/utils/gmdFunctions2');
+
 function card(title, lines, footer = config.BOT_NAME) {
     let out = `┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n`;
     out    += `┃  ${title}\n`;

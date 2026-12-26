@@ -11,7 +11,7 @@ const {
 
 const { numberToJid, cleanJid } = require('../../luka/utils/helpers');
 const config = require('../../luka/config/settings');
-const { sendButtons } = require('../../luka/utils/gmdFunctions2');
+const { channelCtx, sendButtons } = require('../../luka/utils/gmdFunctions2');
 
 const { execSync } = require('child_process');
 const fs = require('fs');

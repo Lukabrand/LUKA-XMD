@@ -2,6 +2,8 @@
 
 const { addCmd } = require('../commandReplies');
 const config = require('../../luka/config/settings');
+const { channelCtx } = require('../../luka/utils/gmdFunctions2');
+
 // ── HELPERS ──────────────────────────────────────────────────
 
 const isGroup = ctx => ctx.from?.endsWith('@g.us');

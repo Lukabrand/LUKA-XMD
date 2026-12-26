@@ -4,6 +4,7 @@
 const { addCmd } = require('../commandReplies');
 const axios      = require('axios');
 const config     = require('../../luka/config/settings');
+const { channelCtx } = require('../../luka/utils/gmdFunctions2');
 const { sendButtons } = require('../../luka/utils/gmdFunctions2');
 
 async function fetchJson(url) {

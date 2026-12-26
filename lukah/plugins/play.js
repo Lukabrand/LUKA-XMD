@@ -4,6 +4,7 @@
 const { addCmd } = require('../commandReplies');
 const config = require('../../luka/config/settings');
 const axios = require('axios');
+const { channelCtx } = require('../../luka/utils/gmdFunctions2');
 const { getGiftedApiKeys } = require('../keys');
 
 const API_TIMEOUT = 60000;
