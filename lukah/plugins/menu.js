@@ -308,7 +308,7 @@ addCmd({
                     `📅 *Date:*     ${now('DD MMM YYYY')}\n` +
                     `🕐 *Time:*     ${now('hh:mm A')}\n\n` +
                     `*🔒 LICENCE*\n${expiryLine()}\n\n` +
-                    ``,
+                    `◈ ${config.CHANNEL_NAME}`,
                 contextInfo: channelCtx(),
             },
             { quoted: ctx.m }
@@ -349,7 +349,7 @@ addCmd({
             `👑 *Owner:*   ${config.OWNER_NAME}\n` +
             `⚙️ *Prefix:*  ${config.BOT_PREFIX}\n` +
             `🌍 *Mode:*    ${config.MODE}\n\n` +
-            ``;
+            `◈ ${config.CHANNEL_NAME}`;
 
         try {
             await ctx.sock.sendMessage(
@@ -410,7 +410,7 @@ addCmd({
                     `📅 *Date:*     ${now('DD MMM YYYY')}\n` +
                     `🕐 *Time:*     ${now('hh:mm:ss A')}\n\n` +
                     `*🔒 Licence:*\n${expiryLine()}\n\n` +
-                    ``,
+                    `◈ ${config.CHANNEL_NAME}`,
                 contextInfo: channelCtx(),
             },
             { quoted: ctx.m }
@@ -442,7 +442,7 @@ addCmd({
             `💬 *Group:*   ${ctx.isGroup ? (ctx.groupName || 'Yes') : 'Private Chat'}\n` +
             `🖼️ *Photo:*   ${ppUrl ? '✅ Has profile pic' : '❌ No profile pic'}\n` +
             `🕐 *Time:*    ${now('hh:mm A')}\n\n` +
-            ``;
+            `◈ ${config.CHANNEL_NAME}`;
 
         if (ppUrl) {
             await ctx.sock.sendMessage(ctx.from, { image: { url: ppUrl }, caption: msg, contextInfo: channelCtx() }, { quoted: ctx.m });
@@ -464,7 +464,7 @@ addCmd({
         await ctx.react('💯');
         try {
             const raw = process.env.EXPIRY_DATE;
-            if (!raw?.trim()) return ctx.reply(`*🔒 LICENCE STATUS*\n${config.BOT_NAME}\n\n✅ *No expiry configured.*\nThis bot runs indefinitely.`);
+            if (!raw?.trim()) return ctx.reply(`*🔒 LICENCE STATUS*\n${config.BOT_NAME}\n\n✅ *No expiry configured.*\nThis bot runs indefinitely.\n\n◈ ${config.CHANNEL_NAME}`);
             const exp    = parseExpiryDate(raw);
             if (!exp) return ctx.reply('✅ No expiry date set.');
             const days   = daysUntil(exp);
@@ -492,7 +492,7 @@ addCmd({
                     : days <= 7
                         ? `⚠️ Renew before expiry!\n📞 Contact: wa.me/254105521300\n`
                         : `✅ Licence is valid.\n`) +
-                ``;
+                `\n◈ ${config.CHANNEL_NAME}`;
 
             await ctx.sock.sendMessage(ctx.from, { text, contextInfo: channelCtx() }, { quoted: ctx.m });
         } catch { await ctx.reply('❌ Error reading expiry status.'); }
@@ -520,7 +520,7 @@ async function sendCategoryDetail(ctx, cat, allCmds) {
         out += `\n`;
     });
     out += `${DIV}\n`;
-    out += ``;
+    out += `◈ ${config.CHANNEL_NAME}`;
 
     return sendButtons(ctx.sock, ctx.from, {
         title:  `${cat.icon} ${cat.label}`,

@@ -701,7 +701,7 @@ addCmd({
             `📞 Number: +${safeConfig('OWNER_NUMBER')}\n` +
             `💬 WhatsApp: wa.me/${safeConfig('OWNER_NUMBER')}\n\n` +
             `✦ ───────────── ✦\n\n` +
-            `` +
+            `📡 *OFFICIAL CHANNEL*\n${safeConfig('CHANNEL_URL')}\n\n` +
             `✦ ───────────── ✦\n\n` +
             `🌐 *GITHUB REPOSITORY*\n` +
             `github.com/Lukabrand/LUKA-XMD\n\n` +
@@ -1093,7 +1093,7 @@ addCmd({
                 (newVal
                     ? 'Anti-edit setting enabled. Edited-message detection also requires a working message-update handler.'
                     : 'Anti-edit setting disabled.') +
-                ``,
+                `\n\n◈ ${safeConfig('CHANNEL_NAME', safeConfig('CHANNEL_URL'))}`,
             contextInfo: channelCtx(),
         }, { quoted: ctx.m });
     },
