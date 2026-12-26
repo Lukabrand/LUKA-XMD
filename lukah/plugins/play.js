@@ -563,7 +563,8 @@ async function sendAudio(ctx, query, directOnly = false) {
         audio: resolved.buffer,
         mimetype: 'audio/mpeg',
         ptt: false,
-        fileName: `${cleanTitle(resolved.title || query)}.mp3`
+        fileName: `${cleanTitle(resolved.title || query)}.mp3`,
+        contextInfo: channelCtx()
     }, { quoted: ctx.m });
 
     await ctx.react('✅');
@@ -616,7 +617,8 @@ async function sendVideo(ctx, query) {
             (resolved.duration
                 ? `⏱️ ${formatDuration(resolved.duration)}\n`
                 : '') +
-            `\n${config.BOT_NAME || 'LUKA-XMD'}\n${FOOTER}`
+            `\n${config.BOT_NAME || 'LUKA-XMD'}\n${FOOTER}`,
+        contextInfo: channelCtx()
     }, { quoted: ctx.m });
 
     await ctx.react('✅');

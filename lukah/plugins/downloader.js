@@ -25,7 +25,7 @@ addCmd({
     handler: async (ctx) => {
         const url = ctx.text;
         if (!url || !url.includes('tiktok'))
-            return ctx.sock.sendMessage(ctx.from, { text: '❌ Provide a valid TikTok URL.\n\nExample: `.tiktok https://vm.tiktok.com/xxxxx`' }, { quoted: ctx.m });
+            return ctx.sock.sendMessage(ctx.from, { text: '❌ Provide a valid TikTok URL.\n\nExample: `.tiktok https://vm.tiktok.com/xxxxx`', contextInfo: channelCtx() }, { quoted: ctx.m });
         await ctx.react('⏳');
         try {
             // Primary: tiklydown API
@@ -50,7 +50,7 @@ addCmd({
                 } catch {}
             }
 
-            if (!vid) return ctx.sock.sendMessage(ctx.from, { text: '❌ Could not extract video. Try another link or use a direct TikTok URL.' }, { quoted: ctx.m });
+            if (!vid) return ctx.sock.sendMessage(ctx.from, { text: '❌ Could not extract video. Try another link or use a direct TikTok URL.', contextInfo: channelCtx() }, { quoted: ctx.m });
 
             await sendButtons(ctx.sock, ctx.from, {
                 title:  '🎵 TikTok Download',
@@ -70,7 +70,7 @@ addCmd({
         } catch (err) {
             console.error('[TIKTOK]', err.message);
             await ctx.react('❌');
-            await ctx.sock.sendMessage(ctx.from, { text: '❌ TikTok download failed. The link may have expired.' }, { quoted: ctx.m });
+            await ctx.sock.sendMessage(ctx.from, { text: '❌ TikTok download failed. The link may have expired.', contextInfo: channelCtx() }, { quoted: ctx.m });
         }
     },
 });
@@ -85,7 +85,7 @@ addCmd({
     handler: async (ctx) => {
         const url = ctx.text;
         if (!url || (!url.includes('facebook') && !url.includes('fb.')))
-            return ctx.sock.sendMessage(ctx.from, { text: '❌ Provide a valid Facebook video URL.\n\nExample: `.facebook https://fb.watch/xxxxx`' }, { quoted: ctx.m });
+            return ctx.sock.sendMessage(ctx.from, { text: '❌ Provide a valid Facebook video URL.\n\nExample: `.facebook https://fb.watch/xxxxx`', contextInfo: channelCtx() }, { quoted: ctx.m });
         await ctx.react('⏳');
         try {
             // Try fdownloader API
@@ -103,7 +103,7 @@ addCmd({
                 } catch {}
             }
 
-            if (!vid) return ctx.sock.sendMessage(ctx.from, { text: '❌ Could not download. Make sure the video is public.' }, { quoted: ctx.m });
+            if (!vid) return ctx.sock.sendMessage(ctx.from, { text: '❌ Could not download. Make sure the video is public.', contextInfo: channelCtx() }, { quoted: ctx.m });
 
             await sendButtons(ctx.sock, ctx.from, {
                 title:  '📘 Facebook Download',
@@ -123,7 +123,7 @@ addCmd({
         } catch (err) {
             console.error('[FACEBOOK]', err.message);
             await ctx.react('❌');
-            await ctx.sock.sendMessage(ctx.from, { text: '❌ Facebook download failed. Make sure the post is public.' }, { quoted: ctx.m });
+            await ctx.sock.sendMessage(ctx.from, { text: '❌ Facebook download failed. Make sure the post is public.', contextInfo: channelCtx() }, { quoted: ctx.m });
         }
     },
 });
@@ -138,7 +138,7 @@ addCmd({
     handler: async (ctx) => {
         const url = ctx.text;
         if (!url || !url.includes('instagram'))
-            return ctx.sock.sendMessage(ctx.from, { text: '❌ Provide a valid Instagram URL.\n\nExample: `.instagram https://www.instagram.com/p/xxxxx`' }, { quoted: ctx.m });
+            return ctx.sock.sendMessage(ctx.from, { text: '❌ Provide a valid Instagram URL.\n\nExample: `.instagram https://www.instagram.com/p/xxxxx`', contextInfo: channelCtx() }, { quoted: ctx.m });
         await ctx.react('⏳');
         try {
             let media = null;
@@ -157,7 +157,7 @@ addCmd({
                 } catch {}
             }
 
-            if (!media) return ctx.sock.sendMessage(ctx.from, { text: '❌ Could not download. The post must be public.' }, { quoted: ctx.m });
+            if (!media) return ctx.sock.sendMessage(ctx.from, { text: '❌ Could not download. The post must be public.', contextInfo: channelCtx() }, { quoted: ctx.m });
 
             const type = media.type || 'video';
             await sendButtons(ctx.sock, ctx.from, {
@@ -193,7 +193,7 @@ addCmd({
     handler: async (ctx) => {
         const url = ctx.text;
         if (!url || (!url.includes('twitter') && !url.includes('x.com')))
-            return ctx.sock.sendMessage(ctx.from, { text: '❌ Provide a valid Twitter/X URL.\n\nExample: `.twitter https://x.com/user/status/xxxxx`' }, { quoted: ctx.m });
+            return ctx.sock.sendMessage(ctx.from, { text: '❌ Provide a valid Twitter/X URL.\n\nExample: `.twitter https://x.com/user/status/xxxxx`', contextInfo: channelCtx() }, { quoted: ctx.m });
         await ctx.react('⏳');
         try {
             let vid = null;
@@ -228,7 +228,7 @@ addCmd({
         } catch (err) {
             console.error('[TWITTER]', err.message);
             await ctx.react('❌');
-            await ctx.sock.sendMessage(ctx.from, { text: '❌ Twitter download failed.' }, { quoted: ctx.m });
+            await ctx.sock.sendMessage(ctx.from, { text: '❌ Twitter download failed.', contextInfo: channelCtx() }, { quoted: ctx.m });
         }
     },
 });

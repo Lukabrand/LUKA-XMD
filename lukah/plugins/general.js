@@ -39,7 +39,7 @@ addCmd({
     handler: async (ctx) => {
         await ctx.react('🔥');
         const number = ctx.args[0]?.replace(/\D/g, '');
-        if (!number) return ctx.sock.sendMessage(ctx.from, { text: '❌ Provide a phone number.\n\nExample: `.vcard 254712345678`' }, { quoted: ctx.m });
+        if (!number) return ctx.sock.sendMessage(ctx.from, { text: '❌ Provide a phone number.\n\nExample: `.vcard 254712345678`', contextInfo: channelCtx() }, { quoted: ctx.m });
         const jid  = number + '@s.whatsapp.net';
         const name = ctx.args.slice(1).join(' ') || number;
         const vcard =
@@ -179,7 +179,7 @@ addCmd({
         }, { quoted: ctx.m }).catch(async () => {
             await ctx.sock.sendMessage(
                 ctx.from,
-                { image: { url: THUMB }, caption: text },
+                { image: { url: THUMB }, caption: text, contextInfo: channelCtx() },
                 { quoted: ctx.m }
             );
         });
