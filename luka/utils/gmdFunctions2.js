@@ -19,34 +19,12 @@ const {
 // ═══════════════════════════════════════════════════════════════
 
 function channelCtx() {
-    return {
-        // Newsletter forwarding chip — shows "Forwarded from <channel>" tag
-        forwardingScore: 999,
-        isForwarded: true,
-        forwardedNewsletterMessageInfo: {
-            newsletterJid:     config.CHANNEL_JID,
-            newsletterName:    config.CHANNEL_NEWSLETTER_NAME,
-            serverMessageId:   Math.floor(Math.random() * 9000) + 1000,
-        },
-        // External ad card — rich preview in DMs
-        externalAdReply: {
-            title:                 config.BOT_NAME,
-            body:                  '⚡ Follow our WhatsApp Channel',
-            mediaType:             1,
-            renderLargerThumbnail: false,
-            showAdAttribution:     true,
-            sourceUrl:             config.CHANNEL_URL,
-            thumbnailUrl:          'https://files.catbox.moe/pj9a34.png',
-        },
-    };
+    // Channel forwarding context disabled: command replies stay clean.
+    return undefined;
 }
-
 async function sendWithChannel(sock, jid, content, opts = {}) {
-    const ctx = channelCtx();
-    if (content.sticker !== undefined) {
-        return sock.sendMessage(jid, content, opts);
-    }
-    return sock.sendMessage(jid, { ...content, contextInfo: ctx }, opts);
+    // Send normally without WhatsApp channel forwarding/ad preview metadata.
+    return sock.sendMessage(jid, content, opts);
 }
 
 // ═══════════════════════════════════════════════════════════════
