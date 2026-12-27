@@ -4,8 +4,6 @@ const { addCmd }     = require('../../luka/handlers/loader');
 const axios          = require('axios');
 const config         = require('../../luka/config/settings');
 const { pickRandom } = require('../../luka/utils/gmdFunctions');
-const { channelCtx } = require('../../luka/utils/gmdFunctions2');
-
 function card(title, lines, footer = config.BOT_NAME) {
     let out = `┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n`;
     out    += `┃  ${title}\n`;
@@ -103,7 +101,7 @@ addCmd({
             );
         } catch {
             await ctx.react('❌');
-            await ctx.sock.sendMessage(ctx.from, { text: '❌ Could not load a trivia question. Try again shortly.', contextInfo: channelCtx() }, { quoted: ctx.m });
+            await ctx.sock.sendMessage(ctx.from, { text: '❌ Could not load a trivia question. Try again shortly.' }, { quoted: ctx.m });
         }
     },
 });
@@ -144,7 +142,7 @@ addCmd({
             return ctx.reply(`❌ No active game. Type \`${config.BOT_PREFIX}numguess\` to start!`);
         }
 
-        if (!arg || arg < 1 || arg > 100) return ctx.sock.sendMessage(ctx.from, { text: '❌ Enter a number between 1 and 100.', contextInfo: channelCtx() }, { quoted: ctx.m });
+        if (!arg || arg < 1 || arg > 100) return ctx.sock.sendMessage(ctx.from, { text: '❌ Enter a number between 1 and 100.' }, { quoted: ctx.m });
 
         const game = numberGames.get(ctx.from);
         game.tries++;
