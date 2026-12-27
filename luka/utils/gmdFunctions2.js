@@ -31,7 +31,7 @@ function channelCtx() {
         // External ad card — rich preview in DMs
         externalAdReply: {
             title:                 config.BOT_NAME,
-            body:                  '⚡ Follow our WhatsApp Channel',
+            body:                  '🔥 Follow our WhatsApp Channel',
             mediaType:             1,
             renderLargerThumbnail: false,
             showAdAttribution:     true,
