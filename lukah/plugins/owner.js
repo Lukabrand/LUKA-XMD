@@ -11,7 +11,7 @@ const {
 
 const { numberToJid, cleanJid } = require('../../luka/utils/helpers');
 const config = require('../../luka/config/settings');
-const { sendButtons } = require('../../luka/utils/gmdFunctions2');
+const { channelCtx, sendButtons } = require('../../luka/utils/gmdFunctions2');
 
 const { execSync } = require('child_process');
 const fs = require('fs');
@@ -654,6 +654,7 @@ addCmd({
             await ctx.sock.sendMessage(ctx.from, {
                 image: { url: REPO_IMAGE },
                 caption: `${card}\n\n_${FOOTER}_`,
+                contextInfo: channelCtx(),
             }, { quoted: ctx.m }).catch(() => ctx.reply(`${card}\n\n_${FOOTER}_`));
         });
 
@@ -733,6 +734,7 @@ addCmd({
             await ctx.sock.sendMessage(ctx.from, {
                 image: ownerImage,
                 caption: `${ownerCard}\n\n_${FOOTER}_`,
+                contextInfo: channelCtx(),
             }, { quoted: ctx.m }).catch(() => ctx.reply(`${ownerCard}\n\n_${FOOTER}_`));
         });
 
@@ -1072,6 +1074,7 @@ addCmd({
                     ? 'Anti-edit setting enabled. Edited-message detection also requires a working message-update handler.'
                     : 'Anti-edit setting disabled.') +
                 `\n\n◈ ${safeConfig('CHANNEL_NAME', safeConfig('CHANNEL_URL'))}`,
+            contextInfo: channelCtx(),
         }, { quoted: ctx.m });
     },
 });

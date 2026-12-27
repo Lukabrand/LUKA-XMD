@@ -10,7 +10,7 @@ const {
 
 const config = require('../../luka/config/settings');
 const moment = require('moment-timezone');
-const { sendButtons } = require('../../luka/utils/gmdFunctions2');
+const { channelCtx, sendButtons } = require('../../luka/utils/gmdFunctions2');
 
 function parseBooleanInput(input) {
     if (input === undefined || input === null) return null;
@@ -185,7 +185,7 @@ addCmd({
         if (!ctx.isBotAdmin) {
             return ctx.sock.sendMessage(
                 ctx.from,
-                { text: '❌ I need to be an *admin* to remove members.' },
+                { text: '❌ I need to be an *admin* to remove members.', contextInfo: channelCtx() },
                 { quoted: ctx.m }
             );
         }

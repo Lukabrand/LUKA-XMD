@@ -12,6 +12,7 @@ const _readmore = _more.repeat(4001);
 const { addCmd, addTrigger, getAllCmds } = require('../../luka/handlers/loader');
 const { gmdProgress, runtime, fmtBytes } = require('../../luka/utils/gmdFunctions');
 const { daysUntil, fmtDate, parseExpiryDate, fmtCountdown, expiryBar, expiryLine } = require('../../luka/utils/expiry');
+const { channelCtx } = require('../../luka/utils/gmdFunctions2');
 const config = require('../../luka/config/settings');
 const moment = require('moment-timezone');
 const { sendButtons } = require('../../luka/utils/gmdFunctions2');
@@ -264,7 +265,8 @@ addCmd({
                     text:
                         `*Bot Speed*\n\n` +
                         `⚡ Pong: ${responseTime}ms\n\n` +
-                        `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ʟᴜᴋᴀʙʀᴀɴᴅ*`
+                        `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ʟᴜᴋᴀʙʀᴀɴᴅ*`,
+                    contextInfo: channelCtx()
                 },
                 { quoted: ctx.m }
             );
@@ -304,6 +306,7 @@ addCmd({
                     `🕐 *Time:*     ${now('hh:mm A')}\n\n` +
                     `*🔒 LICENCE*\n${expiryLine()}\n\n` +
                     `◈ ${config.CHANNEL_NAME}`,
+                contextInfo: channelCtx(),
             },
             { quoted: ctx.m }
         );
@@ -351,6 +354,7 @@ addCmd({
                     image:    { url: MENU_IMAGE },
                     caption,
                     mentions: [ctx.sender],
+                    contextInfo: channelCtx(),
                 },
                 { quoted: ctx.m }
             );
@@ -360,6 +364,7 @@ addCmd({
                 {
                     text:     caption,
                     mentions: [ctx.sender],
+                    contextInfo: channelCtx(),
                 },
                 { quoted: ctx.m }
             );
@@ -401,6 +406,7 @@ addCmd({
                     `🕐 *Time:*     ${now('hh:mm:ss A')}\n\n` +
                     `*🔒 Licence:*\n${expiryLine()}\n\n` +
                     `◈ ${config.CHANNEL_NAME}`,
+                contextInfo: channelCtx(),
             },
             { quoted: ctx.m }
         );
@@ -433,9 +439,9 @@ addCmd({
             `◈ ${config.CHANNEL_NAME}`;
 
         if (ppUrl) {
-            await ctx.sock.sendMessage(ctx.from, { image: { url: ppUrl }, caption: msg }, { quoted: ctx.m });
+            await ctx.sock.sendMessage(ctx.from, { image: { url: ppUrl }, caption: msg, contextInfo: channelCtx() }, { quoted: ctx.m });
         } else {
-            await ctx.sock.sendMessage(ctx.from, { text: msg }, { quoted: ctx.m });
+            await ctx.sock.sendMessage(ctx.from, { text: msg, contextInfo: channelCtx() }, { quoted: ctx.m });
         }
     },
 });
@@ -481,7 +487,7 @@ addCmd({
                         : `✅ Licence is valid.\n`) +
                 `\n◈ ${config.CHANNEL_NAME}`;
 
-            await ctx.sock.sendMessage(ctx.from, { text }, { quoted: ctx.m });
+            await ctx.sock.sendMessage(ctx.from, { text, contextInfo: channelCtx() }, { quoted: ctx.m });
         } catch { await ctx.reply('❌ Error reading expiry status.'); }
     },
 });
@@ -522,13 +528,13 @@ async function sendCategoryDetail(ctx, cat, allCmds) {
         try {
             return await ctx.sock.sendMessage(
                 ctx.from,
-                { image: { url: MENU_IMAGE }, caption: out },
+                { image: { url: MENU_IMAGE }, caption: out, contextInfo: channelCtx() },
                 { quoted: ctx.m }
             );
         } catch {
             return ctx.sock.sendMessage(
                 ctx.from,
-                { text: out },
+                { text: out, contextInfo: channelCtx() },
                 { quoted: ctx.m }
             );
         }
@@ -559,11 +565,13 @@ addCmd({
                 try {
                     await ctx.sock.sendMessage(ctx.from, {
                         image: { url: MENU_IMAGE },
-                        caption: out
+                        caption: out,
+                        contextInfo: channelCtx()
                     }, { quoted: ctx.m });
                 } catch {
                     await ctx.sock.sendMessage(ctx.from, {
-                        text: out
+                        text: out,
+                        contextInfo: channelCtx()
                     }, { quoted: ctx.m });
                 }
             });
